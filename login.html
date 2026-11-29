@@ -407,13 +407,18 @@
                 }
 
                 if (response.ok) {
-                    msgEl.style.color = '#137333';
-                    msgEl.textContent = 'Signed in successfully! Opening workspace...';
-                    if (data.email) {
-                        localStorage.setItem('nordic_user_email', data.email);
-                    }
-                    setTimeout(() => window.location.href = 'dashboard.html', 800);
-                } else {
+                msgEl.style.color = '#137333';
+                msgEl.textContent = 'Signed in successfully! Opening workspace...';
+                const currentEmail = data.Email || data.email || email;
+                if (currentEmail) {
+                    localStorage.setItem('nordic_user_email', currentEmail);
+                    localStorage.setItem('nordic_uid', currentEmail);
+                }
+                const targetUrl = currentEmail
+                    ? `dashboard.html?uid=${encodeURIComponent(currentEmail)}`
+                    : 'dashboard.html';
+                setTimeout(() => window.location.href = targetUrl, 800);
+            } else {
                     msgEl.style.color = '#C5221F';
                     msgEl.textContent = data.error || 'Invalid email or password.';
                     btn.disabled = false;
