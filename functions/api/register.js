@@ -69,8 +69,10 @@ async function createNotionUser({ notionToken, databaseId, userId, email }) {
 
 export async function onRequestPost({ request, env }) {
   try {
-    const { Email, password } = await request.json();
-    const cleanEmail = String(Email || "").toLowerCase().trim();
+    const body = await request.json();
+    const rawEmail = body.Email || body.email || "";
+    const password = body.password || "";
+    const cleanEmail = String(rawEmail).toLowerCase().trim();
 
     if (!EMAIL_REGEX.test(cleanEmail)) {
       return Response.json(
@@ -108,13 +110,23 @@ export async function onRequestPost({ request, env }) {
     const notionToken = env.NOTION_TOKEN || env.NOTION_API_KEY;
     const notionUsersDbId = env.NOTION_USERS_DB_ID;
 
+    let notionSynced = false;
+    let notionError = null;
+
     if (notionToken && notionUsersDbId) {
-      await createNotionUser({
-        notionToken,
-        databaseId: notionUsersDbId,
-        userId,
-        email: cleanEmail,
-      });
+      try {
+        await createNotionUser({
+          notionToken,
+          databaseId: notionUsersDbId,
+          userId,
+          email: cleanEmail,
+        });
+        notionSynced = true;
+      } catch (notionErr) {
+        notionError = notionErr.message;
+      }
+    } else {
+      notionError = "Missing NOTION_TOKEN or NOTION_USERS_DB_ID in environment variables.";
     }
 
     const cookie = await createSessionCookie(
@@ -124,7 +136,14 @@ export async function onRequestPost({ request, env }) {
     );
 
     return new Response(
-      JSON.stringify({ success: true, Email: cleanEmail, User_ID: userId }),
+      JSON.stringify({
+        success: true,
+        Email: cleanEmail,
+        User_ID: userId,
+        uid: userId,
+        notionSynced,
+        notionError,
+      }),
       {
         status: 201,
         headers: {
