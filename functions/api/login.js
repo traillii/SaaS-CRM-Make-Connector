@@ -14,9 +14,7 @@ export async function onRequestPost({ request, env }) {
     }
 
     const cleanEmail = rawEmail.toLowerCase().trim();
-    const user = await env.DB.prepare(
-      "SELECT * FROM Users WHERE Email = ?"
-    )
+    const user = await env.DB.prepare("SELECT * FROM Users WHERE Email = ?")
       .bind(cleanEmail)
       .first();
 
