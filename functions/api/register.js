@@ -1,3 +1,4 @@
+
 import { hashPassword, createSessionCookie } from "./_crypto.js";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -93,7 +94,10 @@ export async function onRequestPost({ request, env }) {
 
     if (existing) {
       return Response.json(
-        { error: "An account with this email address already exists. Please sign in instead." },
+        {
+          error:
+            "An account with this email address already exists. Please sign in instead.",
+        },
         { status: 409 }
       );
     }
@@ -126,7 +130,8 @@ export async function onRequestPost({ request, env }) {
         notionError = notionErr.message;
       }
     } else {
-      notionError = "Missing NOTION_TOKEN or NOTION_USERS_DB_ID in environment variables.";
+      notionError =
+        "Missing NOTION_TOKEN or NOTION_USERS_DB_ID in environment variables.";
     }
 
     const cookie = await createSessionCookie(
