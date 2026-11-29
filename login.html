@@ -1,47 +1,382 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>登录工作台 - Nordic CRM</title>
+    <title>Sign In to Workspace - Nordic CRM</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: #f8f9fa; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
-        .container { background: #ffffff; padding: 40px 32px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.05); width: 100%; max-width: 400px; }
-        .logo { text-align: center; margin-bottom: 8px; color: #1A73E8; font-size: 24px; font-weight: 600; }
-        .subtitle { text-align: center; color: #5f6368; font-size: 14px; margin-bottom: 28px; }
-        .form-group { margin-bottom: 20px; }
-        label { display: block; font-size: 14px; color: #3c4043; font-weight: 500; margin-bottom: 8px; }
-        input { width: 100%; padding: 12px; border: 1px solid #dadce0; border-radius: 6px; font-size: 15px; transition: border 0.2s; outline: none; }
-        input:focus { border-color: #1A73E8; box-shadow: 0 0 0 2px rgba(26,115,232,0.2); }
-        button { width: 100%; padding: 12px; background-color: #1A73E8; color: white; border: none; border-radius: 24px; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color 0.2s; }
-        button:hover { background-color: #1557B0; }
-        button:disabled { background-color: #93c5fd; cursor: not-allowed; }
-        .links { margin-top: 20px; text-align: center; font-size: 14px; color: #5f6368; }
-        .links a { color: #1A73E8; text-decoration: none; font-weight: 500; }
-        .links a:hover { text-decoration: underline; }
-        #message { margin-top: 16px; text-align: center; font-size: 14px; line-height: 1.5; }
+        :root {
+            --bg-canvas: #F4F6F9;
+            --bg-surface: #FFFFFF;
+            --bg-panel: #0F2942;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --text-muted: #6B7280;
+            --text-on-dark: #F9FAFB;
+            --text-on-dark-muted: rgba(249, 250, 251, 0.78);
+            --accent: #1D4ED8;
+            --accent-hover: #1E40AF;
+            --accent-soft: rgba(29, 78, 216, 0.12);
+            --border-subtle: #E5E7EB;
+            --border-strong: #CBD5E1;
+            --radius-xl: 20px;
+            --radius-md: 10px;
+            --radius-pill: 999px;
+            --shadow-card: 0 20px 50px -18px rgba(15, 23, 42, 0.14), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.06), transparent 42%),
+                radial-gradient(circle at 12% 88%, rgba(15, 41, 66, 0.06), transparent 45%),
+                var(--bg-canvas);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 18px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .auth-shell {
+            width: 100%;
+            max-width: 940px;
+            display: grid;
+            grid-template-columns: 0.94fr 1.06fr;
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .brand-panel {
+            background: linear-gradient(165deg, #133152 0%, var(--bg-panel) 100%);
+            color: var(--text-on-dark);
+            padding: 44px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: var(--text-on-dark);
+            text-decoration: none;
+        }
+
+        .brand-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .home-link {
+            font-size: 12.5px;
+            color: var(--text-on-dark-muted);
+            text-decoration: none;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .home-link:hover {
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.38);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .brand-hero {
+            margin: 40px 0 28px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.12);
+            color: #DBEAFE;
+            margin-bottom: 16px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4ADE80;
+        }
+
+        .brand-hero h2 {
+            font-size: 26px;
+            line-height: 1.28;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .brand-hero p {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-on-dark-muted);
+        }
+
+        .highlights {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .highlights li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            color: rgba(249, 250, 251, 0.92);
+        }
+
+        .highlights .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #93C5FD;
+            flex-shrink: 0;
+        }
+
+        .form-panel {
+            padding: 48px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            height: 46px;
+            padding: 0 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            color: var(--text-primary);
+            background: var(--bg-surface);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input::placeholder {
+            color: #9CA3AF;
+        }
+
+        input:hover {
+            border-color: #94A3B8;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3.5px var(--accent-soft);
+        }
+
+        button {
+            width: 100%;
+            height: 46px;
+            margin-top: 6px;
+            background-color: var(--accent);
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 16px -6px rgba(29, 78, 216, 0.55);
+        }
+
+        button:hover:not(:disabled) {
+            background-color: var(--accent-hover);
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        button:disabled {
+            background-color: #93C5FD;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        #message {
+            min-height: 22px;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 500;
+            line-height: 1.55;
+        }
+
+        .links {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 820px) {
+            .auth-shell {
+                max-width: 460px;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                padding: 28px 26px;
+            }
+
+            .brand-hero {
+                margin: 22px 0 18px;
+            }
+
+            .brand-hero h2 {
+                font-size: 21px;
+            }
+
+            .highlights {
+                gap: 8px;
+                padding-top: 16px;
+            }
+
+            .form-panel {
+                padding: 34px 26px 32px;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="logo">欢迎回来</div>
-        <div class="subtitle">登录您的 Nordic CRM 工作台</div>
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="email">电子邮箱</label>
-                <input type="email" id="email" name="email" placeholder="name@company.com" required>
+    <div class="auth-shell">
+        <aside class="brand-panel">
+            <div>
+                <div class="brand-top">
+                    <a class="brand-mark" href="https://saa-signup.pages.dev/">
+                        <span class="brand-badge">N</span>
+                        <span>Nordic CRM</span>
+                    </a>
+                    <a class="home-link" href="https://saa-signup.pages.dev/">Back to Home</a>
+                </div>
+
+                <div class="brand-hero">
+                    <span class="status-pill"><span class="status-dot"></span>Cloud Workspace Ready</span>
+                    <h2>Welcome back to your business hub</h2>
+                    <p>Sign in to access your client pipeline, review recent activity, and keep daily operations moving forward.</p>
+                </div>
             </div>
-            <div class="form-group">
-                <label for="password">登录密码</label>
-                <input type="password" id="password" name="password" placeholder="请输入密码" required>
+
+            <ul class="highlights">
+                <li><span class="dot"></span><span>Direct access to your centralized CRM dashboard</span></li>
+                <li><span class="dot"></span><span>Real-time visibility into accounts and follow-ups</span></li>
+                <li><span class="dot"></span><span>Fast, distraction-free workflow across devices</span></li>
+            </ul>
+        </aside>
+
+        <main class="form-panel">
+            <div class="form-header">
+                <div class="logo">Welcome Back</div>
+                <div class="subtitle">Sign in to your Nordic CRM workspace</div>
             </div>
-            <button type="submit" id="submitBtn">登录</button>
-        </form>
-        <div id="message"></div>
-        <div class="links">
-            还没有账号？ <a href="register.html">立即注册 30 天免费试用</a>
-        </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Work Email</label>
+                    <input type="email" id="email" name="email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" id="submitBtn">Sign In</button>
+            </form>
+
+            <div id="message"></div>
+
+            <div class="links">
+                Don’t have an account?<a href="register.html">Start your 30-day free trial</a>
+            </div>
+        </main>
     </div>
 
     <script>
@@ -53,7 +388,7 @@
             const btn = document.getElementById('submitBtn');
 
             btn.disabled = true;
-            btn.textContent = '正在登录...';
+            btn.textContent = 'Signing in...';
             msgEl.textContent = '';
 
             try {
@@ -68,28 +403,27 @@
                 try {
                     data = JSON.parse(text);
                 } catch {
-                    throw new Error(`接口返回异常 (HTTP ${response.status})，请检查 functions/api/login.js 是否已部署`);
+                    throw new Error(`Unexpected server response (HTTP ${response.status}). Please verify functions/api/login.js is deployed.`);
                 }
 
                 if (response.ok) {
                     msgEl.style.color = '#137333';
-                    msgEl.textContent = '登录成功！正在进入工作台...';
-                    // 缓存当前登录邮箱方便前端展示
+                    msgEl.textContent = 'Signed in successfully! Opening workspace...';
                     if (data.email) {
                         localStorage.setItem('nordic_user_email', data.email);
                     }
                     setTimeout(() => window.location.href = 'dashboard.html', 800);
                 } else {
                     msgEl.style.color = '#C5221F';
-                    msgEl.textContent = data.error || '邮箱或密码错误';
+                    msgEl.textContent = data.error || 'Invalid email or password.';
                     btn.disabled = false;
-                    btn.textContent = '登录';
+                    btn.textContent = 'Sign In';
                 }
             } catch (err) {
                 msgEl.style.color = '#C5221F';
-                msgEl.textContent = err.message || '网络错误，请检查接口连接';
+                msgEl.textContent = err.message || 'Network error. Please check your connection.';
                 btn.disabled = false;
-                btn.textContent = '登录';
+                btn.textContent = 'Sign In';
             }
         });
     </script>
