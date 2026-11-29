@@ -1,5 +1,7 @@
 import { hashPassword, createSessionCookie } from "./_crypto.js";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function generateUserId() {
   const randomSuffix = crypto.randomUUID().replace(/-/g, "").slice(0, 8);
   return `usr_${Date.now()}${randomSuffix}`;
@@ -68,21 +70,21 @@ async function createNotionUser({ notionToken, databaseId, uid, email }) {
 export async function onRequestPost({ request, env }) {
   try {
     const { Email, password } = await request.json();
+    const cleanEmail = String(Email || "").toLowerCase().trim();
 
-    if (!Email || !Email.includes("@")) {
+    if (!EMAIL_REGEX.test(cleanEmail)) {
       return Response.json(
-        { error: "Please provide a valid business email address." },
+        { error: "Please enter a valid email address." },
         { status: 400 }
       );
     }
-    if (!password || password.length < 8) {
+    if (!password || String(password).length < 8) {
       return Response.json(
         { error: "Password must be at least 8 characters in length." },
         { status: 400 }
       );
     }
 
-    const cleanEmail = Email.toLowerCase().trim();
     const existing = await env.DB.prepare("SELECT id FROM Users WHERE Email = ?")
       .bind(cleanEmail)
       .first();
