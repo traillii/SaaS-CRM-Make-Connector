@@ -382,7 +382,7 @@
     <script>
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('email').value;
+            const Email = document.getElementById('email').value.trim().toLowerCase();
             const password = document.getElementById('password').value;
             const msgEl = document.getElementById('message');
             const btn = document.getElementById('submitBtn');
@@ -395,7 +395,7 @@
                 const response = await fetch('/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
+                    body: JSON.stringify({ Email, password })
                 });
 
                 const text = await response.text();
@@ -407,20 +407,20 @@
                 }
 
                 if (response.ok) {
-                msgEl.style.color = '#137333';
-                msgEl.textContent = 'Signed in successfully! Opening workspace...';
-                const currentEmail = data.Email || data.email || email;
-                if (currentEmail) {
-                    localStorage.setItem('nordic_user_email', currentEmail);
-                    localStorage.setItem('nordic_uid', currentEmail);
-                }
-                const targetUrl = currentEmail
-                    ? `dashboard.html?uid=${encodeURIComponent(currentEmail)}`
-                    : 'dashboard.html';
-                setTimeout(() => window.location.href = targetUrl, 800);
-            } else {
+                    msgEl.style.color = '#137333';
+                    msgEl.textContent = 'Signed in successfully! Opening workspace...';
+                    const resolvedEmail = data.Email || Email;
+                    if (resolvedEmail) {
+                        localStorage.setItem('nordic_user_email', resolvedEmail);
+                        localStorage.setItem('nordic_uid', resolvedEmail);
+                    }
+                    const nextUrl = resolvedEmail
+                        ? `dashboard.html?uid=${encodeURIComponent(resolvedEmail)}`
+                        : 'dashboard.html';
+                    setTimeout(() => window.location.href = nextUrl, 800);
+                } else {
                     msgEl.style.color = '#C5221F';
-                    msgEl.textContent = data.error || 'Invalid email or password.';
+                    msgEl.textContent = data.error || 'Invalid email address or password.';
                     btn.disabled = false;
                     btn.textContent = 'Sign In';
                 }
@@ -434,3 +434,6 @@
     </script>
 </body>
 </html>
+```[cite: 2, 4, 7]
+
+部署后测试登录时，留心地址栏是否变成 `dashboard.html?uid=你的邮箱`[cite: 7]；如果还是退回 `login.html`，把浏览器 `F12 -> Network` 里 `/api/login` 的状态码和返回内容贴出来即可。
