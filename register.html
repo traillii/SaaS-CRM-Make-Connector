@@ -363,9 +363,9 @@
             <form id="registerForm">
                 <div class="form-group">
                     <div class="label-row">
-                        <label for="email">Work Email</label>
+                        <label for="email">Email Address</label>
                     </div>
-                    <input type="email" id="email" name="email" placeholder="name@company.com" required>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
                 </div>
                 <div class="form-group">
                     <div class="label-row">
@@ -386,12 +386,20 @@
     </div>
 
     <script>
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('email').value;
+            const Email = document.getElementById('email').value.trim().toLowerCase();
             const password = document.getElementById('password').value;
             const msgEl = document.getElementById('message');
             const btn = document.getElementById('submitBtn');
+
+            if (!emailPattern.test(Email)) {
+                msgEl.style.color = '#C5221F';
+                msgEl.textContent = 'Please enter a valid email address.';
+                return;
+            }
 
             btn.disabled = true;
             btn.textContent = 'Creating account...';
@@ -401,7 +409,7 @@
                 const response = await fetch('/api/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
+                    body: JSON.stringify({ Email, password })
                 });
 
                 const text = await response.text();
@@ -432,3 +440,157 @@
     </script>
 </body>
 </html>
+```[cite: 9]
+
+---
+
+### 2. 更新後的 `functions/api/register.js`（`register_2.txt`）
+
+```javascript
+import { hashPassword, createSessionCookie } from "./_crypto.js";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function generateUserId() {
+  const randomSuffix = crypto.randomUUID().replace(/-/g, "").slice(0, 8);
+  return `usr_${Date.now()}${randomSuffix}`;
+}
+
+function formatDateISO(date) {
+  return date.toISOString().slice(0, 10); // YYYY-MM-DD
+}
+
+async function createNotionUser({ notionToken, databaseId, uid, email }) {
+  const now = new Date();
+  const trialEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+  const createdAtStr = formatDateISO(now);
+  const trialStartStr = formatDateISO(now);
+  const trialEndStr = formatDateISO(trialEnd);
+
+  const response = await fetch("https://api.notion.com/v1/pages", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${notionToken}`,
+      "Content-Type": "application/json",
+      "Notion-Version": "2022-06-28",
+    },
+    body: JSON.stringify({
+      parent: { database_id: databaseId },
+      properties: {
+        Name: {
+          title: [{ text: { content: email } }],
+        },
+        User_ID: {
+          rich_text: [{ text: { content: uid } }],
+        },
+        Email: {
+          rich_text: [{ text: { content: email } }],
+        },
+        Created_At: {
+          date: { start: createdAtStr },
+        },
+        Plan_Key: {
+          select: { name: "Trial" },
+        },
+        Max_Active_Clients: {
+          number: 2,
+        },
+        Trial_Start_Date: {
+          date: { start: trialStartStr },
+        },
+        Trial_End_Date: {
+          date: { start: trialEndStr },
+        },
+        Subscription_Status: {
+          select: { name: "Active" },
+        },
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`Notion API error (${response.status}): ${errText}`);
+  }
+
+  return response.json();
+}
+
+export async function onRequestPost({ request, env }) {
+  try {
+    const { Email, password } = await request.json();
+    const cleanEmail = String(Email || "").toLowerCase().trim();
+
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      return Response.json(
+        { error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+    if (!password || String(password).length < 8) {
+      return Response.json(
+        { error: "Password must be at least 8 characters in length." },
+        { status: 400 }
+      );
+    }
+
+    const existing = await env.DB.prepare("SELECT id FROM Users WHERE Email = ?")
+      .bind(cleanEmail)
+      .first();
+
+    if (existing) {
+      return Response.json(
+        { error: "An account with this email address already exists. Please sign in instead." },
+        { status: 409 }
+      );
+    }
+
+    const uid = generateUserId();
+    const { hashHex, saltHex } = await hashPassword(password);
+
+    const result = await env.DB.prepare(
+      "INSERT INTO Users (Email, uid, password_hash, salt) VALUES (?, ?, ?, ?)"
+    )
+      .bind(cleanEmail, uid, hashHex, saltHex)
+      .run();
+
+    const notionToken = env.NOTION_TOKEN || env.NOTION_API_KEY;
+    const notionUsersDbId = env.NOTION_USERS_DB_ID;
+
+    if (notionToken && notionUsersDbId) {
+      await createNotionUser({
+        notionToken,
+        databaseId: notionUsersDbId,
+        uid,
+        email: cleanEmail,
+      });
+    }
+
+    const cookie = await createSessionCookie(
+      result.meta.last_row_id,
+      cleanEmail,
+      env.JWT_SECRET
+    );
+
+    return new Response(
+      JSON.stringify({ success: true, Email: cleanEmail, uid }),
+      {
+        status: 201,
+        headers: {
+          "Content-Type": "application/json",
+          "Set-Cookie": cookie,
+        },
+      }
+    );
+  } catch (err) {
+    return Response.json(
+      { error: "Account registration failed: " + err.message },
+      { status: 500 }
+    );
+  }
+}
+```[cite: 10]
+
+### 調整重點
+* **不限制網域**：只要符合標準信箱格式（`user@domain.tld`），無論是 `gmail.com`、`outlook.com`、`hotmail.com`、`live.com`、`icloud.com`、`yahoo.se` 或 `.se` / 企業網域都可註冊[cite: 9, 10]。
+* **前後端欄位一致**：`register.html` 改為傳送 `{ Email, password }`，與 `register.js` 解構的 `Email` 對應，避免之前因大小寫不同導致 `Email` 為空而觸發驗證錯誤[cite: 9, 10]。
