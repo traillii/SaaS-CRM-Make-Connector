@@ -407,24 +407,25 @@
                 }
 
                 if (response.ok) {
-                    msgEl.style.color = '#137333';
-                    msgEl.textContent = 'Signed in successfully! Opening workspace...';
-                    const resolvedEmail = data.Email || Email;
-                    const resolvedUserId = data.User_ID || data.uid || '';
-                
-                    if (resolvedEmail) {
-                        localStorage.setItem('nordic_user_email', resolvedEmail);
-                    }
-                    if (resolvedUserId) {
-                        localStorage.setItem('nordic_uid', resolvedUserId);
-                    }
-                
-                    const targetUid = resolvedUserId || resolvedEmail;
-                    const nextUrl = targetUid
-                        ? `dashboard.html?uid=${encodeURIComponent(targetUid)}`
-                        : 'dashboard.html';
-                    setTimeout(() => window.location.href = nextUrl, 600);
-                }else {
+    const resolvedEmail = data.Email || Email;
+    const resolvedUserId = data.User_ID || data.uid || '';
+
+    if (!resolvedUserId) {
+        msgEl.style.color = '#C5221F';
+        msgEl.textContent = 'Missing User_ID for this account. Please check D1 Users table.';
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+        return;
+    }
+
+    localStorage.setItem('nordic_user_email', resolvedEmail);
+    localStorage.setItem('nordic_uid', resolvedUserId);
+
+    msgEl.style.color = '#137333';
+    msgEl.textContent = 'Signed in successfully! Opening workspace...';
+    const nextUrl = `dashboard.html?uid=${encodeURIComponent(resolvedUserId)}`;
+    setTimeout(() => window.location.href = nextUrl, 600);
+}else {
                     msgEl.style.color = '#C5221F';
                     msgEl.textContent = data.error || 'Invalid email address or password.';
                     btn.disabled = false;
