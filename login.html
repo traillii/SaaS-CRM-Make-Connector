@@ -410,15 +410,21 @@
                     msgEl.style.color = '#137333';
                     msgEl.textContent = 'Signed in successfully! Opening workspace...';
                     const resolvedEmail = data.Email || Email;
+                    const resolvedUserId = data.User_ID || data.uid || '';
+                
                     if (resolvedEmail) {
                         localStorage.setItem('nordic_user_email', resolvedEmail);
-                        localStorage.setItem('nordic_uid', resolvedEmail);
                     }
-                    const nextUrl = resolvedEmail
-                        ? `dashboard.html?uid=${encodeURIComponent(resolvedEmail)}`
+                    if (resolvedUserId) {
+                        localStorage.setItem('nordic_uid', resolvedUserId);
+                    }
+                
+                    const targetUid = resolvedUserId || resolvedEmail;
+                    const nextUrl = targetUid
+                        ? `dashboard.html?uid=${encodeURIComponent(targetUid)}`
                         : 'dashboard.html';
-                    setTimeout(() => window.location.href = nextUrl, 800);
-                } else {
+                    setTimeout(() => window.location.href = nextUrl, 600);
+                }else {
                     msgEl.style.color = '#C5221F';
                     msgEl.textContent = data.error || 'Invalid email address or password.';
                     btn.disabled = false;
