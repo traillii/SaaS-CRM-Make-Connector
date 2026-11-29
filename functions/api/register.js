@@ -11,7 +11,7 @@ function formatDateISO(date) {
   return date.toISOString().slice(0, 10); // YYYY-MM-DD
 }
 
-async function createNotionUser({ notionToken, databaseId, uid, email }) {
+async function createNotionUser({ notionToken, databaseId, userId, email }) {
   const now = new Date();
   const trialEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
   const createdAtStr = formatDateISO(now);
@@ -32,7 +32,7 @@ async function createNotionUser({ notionToken, databaseId, uid, email }) {
           title: [{ text: { content: email } }],
         },
         User_ID: {
-          rich_text: [{ text: { content: uid } }],
+          rich_text: [{ text: { content: userId } }],
         },
         Email: {
           rich_text: [{ text: { content: email } }],
@@ -96,13 +96,13 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    const uid = generateUserId();
+    const userId = generateUserId();
     const { hashHex, saltHex } = await hashPassword(password);
 
     const result = await env.DB.prepare(
-      "INSERT INTO Users (Email, uid, password_hash, salt) VALUES (?, ?, ?, ?)"
+      "INSERT INTO Users (Email, User_ID, password_hash, salt) VALUES (?, ?, ?, ?)"
     )
-      .bind(cleanEmail, uid, hashHex, saltHex)
+      .bind(cleanEmail, userId, hashHex, saltHex)
       .run();
 
     const notionToken = env.NOTION_TOKEN || env.NOTION_API_KEY;
@@ -112,7 +112,7 @@ export async function onRequestPost({ request, env }) {
       await createNotionUser({
         notionToken,
         databaseId: notionUsersDbId,
-        uid,
+        userId,
         email: cleanEmail,
       });
     }
@@ -124,7 +124,7 @@ export async function onRequestPost({ request, env }) {
     );
 
     return new Response(
-      JSON.stringify({ success: true, Email: cleanEmail, uid }),
+      JSON.stringify({ success: true, Email: cleanEmail, User_ID: userId }),
       {
         status: 201,
         headers: {
