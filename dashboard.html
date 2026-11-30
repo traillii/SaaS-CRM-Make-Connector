@@ -83,7 +83,7 @@
                         <span class="text-[11px] text-slate-500 font-medium">SEK</span>
                     </div>
                 </div>
-                <div id="fxStatusHint" class="text-[10px] text-slate-400 leading-tight">Editable FX rate · Base EUR</div>
+                <div id="fxStatusHint" class="text-[10px] text-slate-400 leading-tight">Editable FX rate · Base SEK</div>
             </div>
 
             <!-- Navigation Menu -->
@@ -408,13 +408,14 @@
             persistCurrencySettings(currency, rate);
         }
 
-        function formatMoneyFromEur(eurAmount) {
-            const num = Number(eurAmount || 0);
+        function formatMoneyFromSek(sekAmount) {
+            const num = Number(sekAmount || 0);
             const { currency, rate } = getCurrencySettings();
-            if (currency === "SEK") {
-                return `${(num * rate).toFixed(2)} kr`;
+            if (currency === "EUR") {
+                const safeRate = rate > 0 ? rate : 11.35;
+                return `€${(num / safeRate).toFixed(2)}`;
             }
-            return `€${num.toFixed(2)}`;
+            return `${num.toFixed(2)} kr`;
         }
 
         function broadcastCurrencyToIframes(currency, rate) {
@@ -710,9 +711,9 @@
                                 ${escapeHtml(p.billingType)}
                             </span>
                         </td>
-                        <td class="py-3.5 px-4 text-right text-slate-600">${formatMoneyFromEur(p.rateAmount)}</td>
+                        <td class="py-3.5 px-4 text-right text-slate-600">${formatMoneyFromSek(p.rateAmount)}</td>
                         <td class="py-3.5 px-4 text-right text-slate-600">${p.totalHours}</td>
-                        <td class="py-3.5 px-4 text-right font-semibold text-emerald-700">${formatMoneyFromEur(p.projectValue)}</td>
+                        <td class="py-3.5 px-4 text-right font-semibold text-emerald-700">${formatMoneyFromSek(p.projectValue)}</td>
                         <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
                             ${p.clientPageId ? `<button onclick="openInvoicesTab('${escapeHtml(p.clientPageId)}', '${escapeHtml(p.id)}')" class="text-xs font-semibold text-blue-600 hover:text-blue-800">Invoice →</button>` : ""}
                             <button onclick="openEditProjectModal('${escapeHtml(p.id)}')" class="text-xs font-semibold text-slate-600 hover:text-slate-900">
@@ -729,8 +730,8 @@
 
         function updateTopKpis() {
             document.getElementById("activeClientCount").innerText = clientList.length;
-            const totalPipelineEur = projectList.reduce((sum, p) => sum + Number(p.projectValue || 0), 0);
-            document.getElementById("pipelineTotalValue").innerText = formatMoneyFromEur(totalPipelineEur);
+            const totalPipelineSek = projectList.reduce((sum, p) => sum + Number(p.projectValue || 0), 0);
+            document.getElementById("pipelineTotalValue").innerText = formatMoneyFromSek(totalPipelineSek);
         }
 
         // ==================== Client Add / Edit / Delete ====================
