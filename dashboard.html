@@ -2,10 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Nordic CRM & Tax Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        html, body {
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
             background-color: #f8fafc;
@@ -34,12 +38,77 @@
             color: #1d4ed8;
             font-weight: 600;
         }
+        .mobile-tab-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 6px 2px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 500;
+            color: #64748b;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+        .mobile-tab-btn.active {
+            color: #1d4ed8;
+            font-weight: 600;
+            background-color: #eff6ff;
+        }
+        .safe-bottom-nav {
+            padding-bottom: max(8px, env(safe-area-inset-bottom));
+        }
     </style>
 </head>
-<body class="min-h-screen bg-[#f8fafc] text-[#0f172a]">
+<body class="min-h-screen flex flex-col md:flex-row pb-24 md:pb-0">
 
-    <!-- Left Sidebar -->
-    <aside class="w-full md:fixed md:inset-y-0 md:left-0 md:w-64 md:h-screen md:overflow-y-auto bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between shrink-0 z-20">
+    <!-- Mobile Compact Top Header (App Bar) -->
+    <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-lg bg-[#364B59] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                N
+            </div>
+            <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-900 leading-tight truncate">Nordic CRM</div>
+                <div id="mobileUserEmail" class="text-[10px] text-slate-400 truncate">Loading...</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="toggleMobileFxBar()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">
+                <span id="mobileFxBadge">SEK · 11.35</span>
+            </button>
+            <a id="mobileAccountLink" href="account.html" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-semibold">
+                Account
+            </a>
+        </div>
+    </header>
+
+    <!-- Mobile Collapsible FX & Account Drawer Bar -->
+    <div id="mobileFxDrawer" class="md:hidden hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-500 font-medium">Display Currency</span>
+            <select id="mobileCurrencySelect" onchange="syncCurrencyFromMobile()" class="font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                <option value="SEK">SEK (kr)</option>
+                <option value="EUR">EUR (€)</option>
+            </select>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-500">1 EUR =</span>
+            <div class="flex items-center gap-1.5">
+                <input type="number" id="mobileRateInput" step="0.01" min="0.01" onchange="syncCurrencyFromMobile()" oninput="syncCurrencyFromMobile()"
+                    class="w-24 text-right font-mono font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+                <span class="text-slate-500 font-medium">SEK</span>
+            </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+            <span id="mobilePlanText" class="text-[11px] text-slate-500 truncate">Standard Plan</span>
+            <a href="login.html" onclick="localStorage.removeItem('nordic_uid')" class="text-[11px] font-semibold text-rose-600 shrink-0">Sign Out</a>
+        </div>
+    </div>
+
+    <!-- Left Sidebar (Desktop App Navigation) -->
+    <aside class="hidden md:flex w-64 bg-white border-r border-slate-200 flex-col justify-between shrink-0">
         <div class="p-5">
             <!-- Brand -->
             <div class="flex items-center gap-2.5 mb-5">
@@ -83,7 +152,7 @@
                         <span class="text-[11px] text-slate-500 font-medium">SEK</span>
                     </div>
                 </div>
-                <div id="fxStatusHint" class="text-[10px] text-slate-400 leading-tight">Editable FX rate · Base SEK</div>
+                <div id="fxStatusHint" class="text-[10px] text-slate-400 leading-tight">Editable FX rate · Base EUR</div>
             </div>
 
             <!-- Navigation Menu -->
@@ -114,41 +183,41 @@
     </aside>
 
     <!-- Main Workspace Area -->
-    <main class="md:ml-64 min-h-screen p-5 sm:p-8">
-        <div class="mx-auto">
+    <main class="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto">
+        <div class="mx-auto max-w-[1400px]">
 
             <!-- Top Blue Executive Summary Banner -->
-            <div class="mb-6 rounded-2xl bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb] p-5 sm:p-6 text-white shadow-md border border-blue-500/30">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-                    
+            <div class="mb-5 sm:mb-6 rounded-2xl bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb] p-4 sm:p-6 text-white shadow-md border border-blue-500/30">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
+
                     <!-- Card 1: Active Client Quota -->
-                    <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3.5 flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold text-blue-100 uppercase tracking-wider">Active Client Quota</span>
-                            <span class="text-blue-200 text-sm">👥</span>
+                    <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3 flex items-center md:flex-col md:items-stretch justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] sm:text-xs font-semibold text-blue-100 uppercase tracking-wider">Active Clients</span>
+                            <span class="text-blue-200 text-sm hidden md:inline">👥</span>
                         </div>
-                        <div class="mt-2 flex items-baseline gap-1.5">
-                            <span id="activeClientCount" class="text-2xl font-bold text-white tracking-tight">0</span>
+                        <div class="md:mt-2 flex items-baseline gap-1.5">
+                            <span id="activeClientCount" class="text-xl sm:text-2xl font-bold text-white tracking-tight">0</span>
                             <span class="text-xs text-blue-200 font-medium">/ <span id="maxClientQuota">-</span> quota</span>
                         </div>
                     </div>
 
                     <!-- Card 2: Pipeline Pre-Tax Value -->
-                    <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3.5 flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold text-blue-100 uppercase tracking-wider">Pipeline Pre-Tax Value</span>
-                            <span class="text-blue-200 text-sm">📈</span>
+                    <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3 flex items-center md:flex-col md:items-stretch justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] sm:text-xs font-semibold text-blue-100 uppercase tracking-wider">Pipeline Value</span>
+                            <span class="text-blue-200 text-sm hidden md:inline">📈</span>
                         </div>
-                        <div class="mt-2">
-                            <div id="pipelineTotalValue" class="text-2xl font-bold text-emerald-300 tracking-tight">0.00 kr</div>
+                        <div class="md:mt-2">
+                            <div id="pipelineTotalValue" class="text-xl sm:text-2xl font-bold text-emerald-300 tracking-tight">0.00 kr</div>
                         </div>
                     </div>
 
                     <!-- Card 3: Invoicing & Payout Setup -->
-                    <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3.5 flex items-center justify-between gap-3">
+                    <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3 flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <div class="text-xs font-semibold text-blue-100 uppercase tracking-wider">Invoicing & Payout Setup</div>
-                            <div id="billingSetupStatus" class="mt-2 text-sm font-semibold text-white truncate">
+                            <div class="text-[11px] sm:text-xs font-semibold text-blue-100 uppercase tracking-wider">Payout Setup</div>
+                            <div id="billingSetupStatus" class="mt-1 md:mt-2 text-sm font-semibold text-white truncate">
                                 Checking setup...
                             </div>
                         </div>
@@ -162,36 +231,36 @@
 
             <!-- ==================== 1. Clients Panel ==================== -->
             <div id="panelClient">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-5">
                     <div>
-                        <h1 class="text-xl font-bold text-slate-900">Clients & Tax Profiles</h1>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900">Clients & Tax Profiles</h1>
                         <p class="text-xs text-slate-500 mt-0.5">Manage client entities, Nordic/EU VAT numbers, and cross-border Reverse Charge eligibility</p>
                     </div>
-                    <button onclick="openClientModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl shadow-xs transition">
+                    <button onclick="openClientModal()" class="w-full sm:w-auto px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl shadow-xs transition">
                         + Add Client
                     </button>
                 </div>
 
                 <!-- Client Form Panel (Add & Edit) -->
-                <div id="clientFormCard" class="hidden mb-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div id="clientFormCard" class="hidden mb-6 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
                     <h3 id="clientFormTitle" class="text-base font-bold text-slate-900 mb-4">Add New Client</h3>
                     <form onsubmit="saveClientForm(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         <input type="hidden" id="editClientPageId" value="">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Client / Company Name *</label>
-                            <input type="text" id="clientName" required placeholder="e.g., Acme Nordic AB" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                            <input type="text" id="clientName" required placeholder="e.g., Acme Nordic AB" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Email</label>
-                            <input type="email" id="clientEmail" placeholder="billing@company.se" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                            <input type="email" id="clientEmail" placeholder="billing@company.se" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Phone</label>
-                            <input type="text" id="clientPhone" placeholder="+46 70 000 00 00" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                            <input type="text" id="clientPhone" placeholder="+46 70 000 00 00" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Country / Tax Region *</label>
-                            <select id="clientCountry" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <select id="clientCountry" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-white">
                                 <option value="Sweden">Sweden (25% Standard MOMS)</option>
                                 <option value="Norway">Norway (Nordic Non-EU · 0% Export)</option>
                                 <option value="Denmark">Denmark (Nordic EU · Reverse Charge)</option>
@@ -202,21 +271,21 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">EU VAT / Org.nr</label>
-                            <input type="text" id="clientVat" placeholder="e.g., SE556677889901 or DE123456789" class="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-xl">
+                            <input type="text" id="clientVat" placeholder="e.g., SE556677889901 or DE123456789" class="w-full px-3 py-2.5 text-sm font-mono border border-slate-200 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Notes / Address</label>
-                            <input type="text" id="clientNotes" placeholder="Payment terms or street address" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                            <input type="text" id="clientNotes" placeholder="Payment terms or street address" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl">
                         </div>
-                        <div class="sm:col-span-2 lg:col-span-3 flex justify-end gap-2 pt-2">
-                            <button type="button" onclick="closeClientModal()" class="px-4 py-2 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
-                            <button type="submit" id="saveClientBtn" class="px-4 py-2 text-sm text-white bg-blue-600 hover:bg-blue-700 rounded-xl font-medium">Save Client</button>
+                        <div class="sm:col-span-2 lg:col-span-3 flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
+                            <button type="button" onclick="closeClientModal()" class="w-full sm:w-auto px-4 py-2.5 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+                            <button type="submit" id="saveClientBtn" class="w-full sm:w-auto px-4 py-2.5 text-sm text-white bg-blue-600 hover:bg-blue-700 rounded-xl font-medium">Save Client</button>
                         </div>
                     </form>
                 </div>
 
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-sm">
+                    <table class="w-full text-left border-collapse text-sm min-w-[760px]">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
                                 <th class="py-3 px-4">Client Name</th>
@@ -237,55 +306,55 @@
 
             <!-- ==================== 2. Projects Panel ==================== -->
             <div id="panelProject" class="hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-5">
                     <div>
-                        <h1 class="text-xl font-bold text-slate-900">Projects & Engagements</h1>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900">Projects & Engagements</h1>
                         <p class="text-xs text-slate-500 mt-0.5">Track hourly consulting and monthly retainers (default SEK)</p>
                     </div>
-                    <button onclick="openProjectModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl shadow-xs transition">
+                    <button onclick="openProjectModal()" class="w-full sm:w-auto px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl shadow-xs transition">
                         + New Project
                     </button>
                 </div>
 
                 <!-- Project Form Panel (Add & Edit) -->
-                <div id="projectFormCard" class="hidden mb-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div id="projectFormCard" class="hidden mb-6 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
                     <h3 id="projectFormTitle" class="text-base font-bold text-slate-900 mb-4">Create New Project</h3>
                     <form onsubmit="saveProjectForm(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                         <input type="hidden" id="editProjectPageId" value="">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Project Name *</label>
-                            <input type="text" id="projectName" required placeholder="e.g., Q4 Web Platform" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                            <input type="text" id="projectName" required placeholder="e.g., Q4 Web Platform" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Client *</label>
-                            <select id="projectClientSelect" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <select id="projectClientSelect" required class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-white">
                                 <option value="">-- Select Client --</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Billing Type *</label>
-                            <select id="projectBillingType" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <select id="projectBillingType" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-white">
                                 <option value="Hourly Rate">Hourly Rate</option>
                                 <option value="Retainer">Retainer (Fixed)</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Rate Amount (SEK) *</label>
-                            <input type="number" id="projectRateEur" step="0.01" required placeholder="0.00" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                            <input type="number" id="projectRateEur" step="0.01" required placeholder="0.00" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Total Hours</label>
-                            <input type="number" id="projectHours" step="0.1" value="1" placeholder="0" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                            <input type="number" id="projectHours" step="0.1" value="1" placeholder="0" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl">
                         </div>
-                        <div class="sm:col-span-2 lg:col-span-5 flex justify-end gap-2 pt-2">
-                            <button type="button" onclick="closeProjectModal()" class="px-4 py-2 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
-                            <button type="submit" id="saveProjectBtn" class="px-4 py-2 text-sm text-white bg-blue-600 hover:bg-blue-700 rounded-xl font-medium">Create Project</button>
+                        <div class="sm:col-span-2 lg:col-span-5 flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
+                            <button type="button" onclick="closeProjectModal()" class="w-full sm:w-auto px-4 py-2.5 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+                            <button type="submit" id="saveProjectBtn" class="w-full sm:w-auto px-4 py-2.5 text-sm text-white bg-blue-600 hover:bg-blue-700 rounded-xl font-medium">Create Project</button>
                         </div>
                     </form>
                 </div>
 
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-sm">
+                    <table class="w-full text-left border-collapse text-sm min-w-[680px]">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
                                 <th class="py-3 px-4">Project</th>
@@ -307,23 +376,47 @@
             <!-- ==================== 3. Invoices Panel ==================== -->
             <div id="panelInvoice" class="hidden">
                 <iframe id="invoiceIframe"
-                    style="width:100%; min-height:1100px; border:0; background:transparent;"></iframe>
+                    style="width:100%; min-height:780px; border:0; background:transparent;"></iframe>
             </div>
 
             <!-- ==================== 4. Expenses & Assets Panel ==================== -->
             <div id="panelExpense" class="hidden">
                 <iframe id="expenseIframe"
-                    style="width:100%; min-height:1150px; border:0; background:transparent;"></iframe>
+                    style="width:100%; min-height:780px; border:0; background:transparent;"></iframe>
             </div>
 
             <!-- ==================== 5. Nordic Tax Ledger Panel ==================== -->
             <div id="panelTaxLedger" class="hidden">
                 <iframe id="taxLedgerIframe"
-                    style="width:100%; min-height:1150px; border:0; background:transparent;"></iframe>
+                    style="width:100%; min-height:780px; border:0; background:transparent;"></iframe>
             </div>
 
         </div>
     </main>
+
+    <!-- Mobile Bottom App Tab Bar -->
+    <nav aria-label="Primary workspace navigation" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1.5 pt-1.5 safe-bottom-nav grid grid-cols-5 gap-1">
+        <button type="button" id="mTabClient" onclick="switchTab('client')" class="mobile-tab-btn active">
+            <span class="text-base leading-none">👥</span>
+            <span>Clients</span>
+        </button>
+        <button type="button" id="mTabProject" onclick="switchTab('project')" class="mobile-tab-btn">
+            <span class="text-base leading-none">📁</span>
+            <span>Projects</span>
+        </button>
+        <button type="button" id="mTabInvoice" onclick="openInvoicesTab()" class="mobile-tab-btn">
+            <span class="text-base leading-none">🧾</span>
+            <span>Invoices</span>
+        </button>
+        <button type="button" id="mTabExpense" onclick="switchTab('expense')" class="mobile-tab-btn">
+            <span class="text-base leading-none">💳</span>
+            <span>Expenses</span>
+        </button>
+        <button type="button" id="mTabTaxLedger" onclick="switchTab('taxLedger')" class="mobile-tab-btn">
+            <span class="text-base leading-none">📊</span>
+            <span>Tax</span>
+        </button>
+    </nav>
 
     <!-- Missing Billing Details Warning Modal -->
     <div id="billingWarningModal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
@@ -358,6 +451,7 @@
         }
 
         document.getElementById("accountLink").href = `account.html?uid=${encodeURIComponent(uid)}`;
+        document.getElementById("mobileAccountLink").href = `account.html?uid=${encodeURIComponent(uid)}`;
         document.getElementById("billingSettingsNav").href = `account.html?uid=${encodeURIComponent(uid)}#billing`;
         document.getElementById("billingSetupEditLink").href = `account.html?uid=${encodeURIComponent(uid)}#billing`;
         document.getElementById("goBillingSetupBtn").href = `account.html?uid=${encodeURIComponent(uid)}#billing`;
@@ -399,23 +493,43 @@
             localStorage.setItem("nordic_currency", currency);
             localStorage.setItem("nordic_eur_sek_rate", String(rate));
             localStorage.setItem("nordic_eur_to_sek", String(rate));
+            const badge = document.getElementById("mobileFxBadge");
+            if (badge) badge.textContent = `${currency} · ${rate.toFixed(2)}`;
         }
 
         function initCurrencyControls() {
             const { currency, rate } = getCurrencySettings();
             document.getElementById("displayCurrencySelect").value = currency;
             document.getElementById("eurToSekRateInput").value = rate.toFixed(2);
+            const mSel = document.getElementById("mobileCurrencySelect");
+            const mInp = document.getElementById("mobileRateInput");
+            if (mSel) mSel.value = currency;
+            if (mInp) mInp.value = rate.toFixed(2);
             persistCurrencySettings(currency, rate);
         }
 
-        function formatMoneyFromSek(sekAmount) {
-            const num = Number(sekAmount || 0);
+        function toggleMobileFxBar() {
+            document.getElementById("mobileFxDrawer").classList.toggle("hidden");
+        }
+
+        function syncCurrencyFromMobile() {
+            const currency = document.getElementById("mobileCurrencySelect").value;
+            const rate = parseFloat(document.getElementById("mobileRateInput").value) || 11.35;
+            document.getElementById("displayCurrencySelect").value = currency;
+            document.getElementById("eurToSekRateInput").value = rate.toFixed(2);
+            persistCurrencySettings(currency, rate);
+            updateTopKpis();
+            renderProjects();
+            broadcastCurrencyToIframes(currency, rate);
+        }
+
+        function formatMoneyFromEur(eurAmount) {
+            const num = Number(eurAmount || 0);
             const { currency, rate } = getCurrencySettings();
-            if (currency === "EUR") {
-                const safeRate = rate > 0 ? rate : 11.35;
-                return `€${(num / safeRate).toFixed(2)}`;
+            if (currency === "SEK") {
+                return `${(num * rate).toFixed(2)} kr`;
             }
-            return `${num.toFixed(2)} kr`;
+            return `€${num.toFixed(2)}`;
         }
 
         function broadcastCurrencyToIframes(currency, rate) {
@@ -446,6 +560,10 @@
         function onCurrencySettingsChange() {
             const currency = document.getElementById("displayCurrencySelect").value;
             const rate = parseFloat(document.getElementById("eurToSekRateInput").value) || 11.35;
+            const mSel = document.getElementById("mobileCurrencySelect");
+            const mInp = document.getElementById("mobileRateInput");
+            if (mSel) mSel.value = currency;
+            if (mInp) mInp.value = rate.toFixed(2);
 
             persistCurrencySettings(currency, rate);
             updateTopKpis();
@@ -459,7 +577,7 @@
             if (data.type === "IFRAME_HEIGHT" && data.frameId && data.height) {
                 const frame = document.getElementById(data.frameId);
                 if (frame) {
-                    frame.style.height = `${Math.max(720, Number(data.height) + 30)}px`;
+                    frame.style.height = `${Math.max(560, Number(data.height) + 24)}px`;
                 }
             } else if (data.type === "CHECK_BILLING_PROFILE") {
                 document.getElementById("billingWarningModal").classList.remove("hidden");
@@ -468,23 +586,47 @@
 
         // ==================== Navigation & Tabs ====================
         const tabs = {
-            client: { btn: document.getElementById("tabClient"), panel: document.getElementById("panelClient") },
-            project: { btn: document.getElementById("tabProject"), panel: document.getElementById("panelProject") },
-            invoice: { btn: document.getElementById("tabInvoice"), panel: document.getElementById("panelInvoice") },
-            expense: { btn: document.getElementById("tabExpense"), panel: document.getElementById("panelExpense") },
-            taxLedger: { btn: document.getElementById("tabTaxLedger"), panel: document.getElementById("panelTaxLedger") }
+            client: {
+                btn: document.getElementById("tabClient"),
+                mBtn: document.getElementById("mTabClient"),
+                panel: document.getElementById("panelClient")
+            },
+            project: {
+                btn: document.getElementById("tabProject"),
+                mBtn: document.getElementById("mTabProject"),
+                panel: document.getElementById("panelProject")
+            },
+            invoice: {
+                btn: document.getElementById("tabInvoice"),
+                mBtn: document.getElementById("mTabInvoice"),
+                panel: document.getElementById("panelInvoice")
+            },
+            expense: {
+                btn: document.getElementById("tabExpense"),
+                mBtn: document.getElementById("mTabExpense"),
+                panel: document.getElementById("panelExpense")
+            },
+            taxLedger: {
+                btn: document.getElementById("tabTaxLedger"),
+                mBtn: document.getElementById("mTabTaxLedger"),
+                panel: document.getElementById("panelTaxLedger")
+            }
         };
 
         function switchTab(activeKey) {
             Object.keys(tabs).forEach(key => {
-                if (key === activeKey) {
-                    tabs[key].btn.classList.add("active");
-                    tabs[key].panel.classList.remove("hidden");
-                } else {
-                    tabs[key].btn.classList.remove("active");
-                    tabs[key].panel.classList.add("hidden");
+                const isActive = key === activeKey;
+                if (tabs[key].btn) {
+                    tabs[key].btn.classList.toggle("active", isActive);
+                }
+                if (tabs[key].mBtn) {
+                    tabs[key].mBtn.classList.toggle("active", isActive);
+                }
+                if (tabs[key].panel) {
+                    tabs[key].panel.classList.toggle("hidden", !isActive);
                 }
             });
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         tabs.client.btn.onclick = () => switchTab("client");
@@ -577,8 +719,14 @@
                     localStorage.setItem(`nordic_billing_${uid}`, JSON.stringify({ ...localExisting, ...json.billingProfile }));
                 }
 
-                document.getElementById("userEmail").innerText = json.email || uid;
-                document.getElementById("userPlanBadge").innerText = `${json.planName || "Standard"} · Up to ${json.maxClients || 10} clients`;
+                const displayEmail = json.email || uid;
+                const planSummary = `${json.planName || "Standard"} · Up to ${json.maxClients || 10} clients`;
+                document.getElementById("userEmail").innerText = displayEmail;
+                const mEmail = document.getElementById("mobileUserEmail");
+                if (mEmail) mEmail.innerText = displayEmail;
+                document.getElementById("userPlanBadge").innerText = planSummary;
+                const mPlan = document.getElementById("mobilePlanText");
+                if (mPlan) mPlan.innerText = planSummary;
                 document.getElementById("maxClientQuota").innerText = json.maxClients || 10;
 
                 refreshBillingBannerStatus();
@@ -586,6 +734,8 @@
             } catch (err) {
                 console.error("Workspace load error:", err);
                 document.getElementById("userEmail").innerText = "Connection Error";
+                const mEmail = document.getElementById("mobileUserEmail");
+                if (mEmail) mEmail.innerText = "Connection Error";
             }
         }
 
@@ -711,9 +861,9 @@
                                 ${escapeHtml(p.billingType)}
                             </span>
                         </td>
-                        <td class="py-3.5 px-4 text-right text-slate-600">${formatMoneyFromSek(p.rateAmount)}</td>
+                        <td class="py-3.5 px-4 text-right text-slate-600">${formatMoneyFromEur(p.rateAmount)}</td>
                         <td class="py-3.5 px-4 text-right text-slate-600">${p.totalHours}</td>
-                        <td class="py-3.5 px-4 text-right font-semibold text-emerald-700">${formatMoneyFromSek(p.projectValue)}</td>
+                        <td class="py-3.5 px-4 text-right font-semibold text-emerald-700">${formatMoneyFromEur(p.projectValue)}</td>
                         <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
                             ${p.clientPageId ? `<button onclick="openInvoicesTab('${escapeHtml(p.clientPageId)}', '${escapeHtml(p.id)}')" class="text-xs font-semibold text-blue-600 hover:text-blue-800">Invoice →</button>` : ""}
                             <button onclick="openEditProjectModal('${escapeHtml(p.id)}')" class="text-xs font-semibold text-slate-600 hover:text-slate-900">
@@ -730,8 +880,8 @@
 
         function updateTopKpis() {
             document.getElementById("activeClientCount").innerText = clientList.length;
-            const totalPipelineSek = projectList.reduce((sum, p) => sum + Number(p.projectValue || 0), 0);
-            document.getElementById("pipelineTotalValue").innerText = formatMoneyFromSek(totalPipelineSek);
+            const totalPipelineEur = projectList.reduce((sum, p) => sum + Number(p.projectValue || 0), 0);
+            document.getElementById("pipelineTotalValue").innerText = formatMoneyFromEur(totalPipelineEur);
         }
 
         // ==================== Client Add / Edit / Delete ====================
