@@ -36,10 +36,10 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row">
+<body class="min-h-screen bg-[#f8fafc] text-[#0f172a]">
 
     <!-- Left Sidebar -->
-    <aside class="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between shrink-0">
+    <aside class="w-full md:fixed md:inset-y-0 md:left-0 md:w-64 md:h-screen md:overflow-y-auto bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between shrink-0 z-20">>
         <div class="p-5">
             <!-- Brand -->
             <div class="flex items-center gap-2.5 mb-5">
@@ -114,7 +114,7 @@
     </aside>
 
     <!-- Main Workspace Area -->
-    <main class="flex-1 p-5 sm:p-8 overflow-y-auto">
+    <main class="md:ml-64 min-h-screen p-5 sm:p-8">
         <div class="mx-auto">
 
             <!-- Top Blue Executive Summary Banner -->
