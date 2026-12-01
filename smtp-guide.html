@@ -3,7 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SMTP Setup Guide | E-postinställningar</title>
+  <title>SMTP Setup Guide | E-postinställningar — SveaLedger</title>
+  <meta name="description" content="Step-by-step SMTP configuration guide in English and Swedish for Gmail, Microsoft 365, One.com, Loopia, Telia, Oderland, and Binero so overdue invoice reminders send from your own mailbox." />
+  <meta name="keywords" content="SMTP setup guide, SMTP inställningar, Gmail SMTP, Loopia SMTP, One.com SMTP, Microsoft 365 SMTP, invoice reminder email" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://saa-signup.pages.dev/smtp-guide.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="SveaLedger" />
+  <meta property="og:title" content="SMTP Setup Guide | E-postinställningar" />
+  <meta property="og:description" content="Connect your own email mailbox (Gmail, Microsoft 365, One.com, Loopia, Telia, Oderland, Binero) for invoice reminders." />
+  <meta property="og:url" content="https://saa-signup.pages.dev/smtp-guide.html" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SMTP Setup Guide | E-postinställningar" />
+  <meta name="twitter:description" content="Outgoing SMTP server settings and troubleshooting for Swedish and global email providers." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "SMTP Setup Guide | E-postinställningar",
+        "description": "Outgoing SMTP settings and troubleshooting steps for Gmail, Microsoft 365, One.com, Loopia, Telia, Oderland, Binero, and custom domains.",
+        "inLanguage": ["en", "sv"],
+        "url": "https://saa-signup.pages.dev/smtp-guide.html",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "SveaLedger",
+          "url": "https://saa-signup.pages.dev/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is my Gmail SMTP login rejected with error 535?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gmail requires a 16-character App Password after enabling 2-Step Verification rather than your regular Google account password."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Microsoft Outlook.com support basic SMTP authentication?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Personal Outlook.com accounts require OAuth2 and may block username and password SMTP login with error 5.7.139; Microsoft 365 business mailboxes may require SMTP AUTH enabled by an administrator."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which SMTP ports and encryption methods should I match?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Port 465 typically pairs with SSL/TLS, while port 587 typically pairs with STARTTLS."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --primary: #2563eb;
@@ -298,7 +365,7 @@ const I18N = {
     notAvailable: "Ej tillgängligt i din plan",
     troubles: [
       { code: "535 5.7.8 / BadCredentials", title: "Användarnamn eller lösenord godkänns inte", body: "Lösenordsfältet stämmer inte med brevlådan. För Gmail måste du använda ett applösenord, inte ditt vanliga Google-lösenord. Kontrollera att användarnamnet är hela adressen och klistra in lösenordet utan mellanslag." },
-      { code: "535 5.7.139", title: "Microsoft blockerar grundläggande inloggning", body: "Personliga Outlook.com-konton kräver nu OAuth2 och blockerar SMTP-inloggning med användarnamn+lösenord. I affärsmässiga Microsoft 365-konton be din administratör aktivera SMTP AUTH, och skapa ett applösenord om tvåfaktorsverifiering är på." },
+      { code: "535 5.7.139", title: "Microsoft blockerar grundläggande inloggning", body: "Personliga Outlook.com-konton kräver nu modern autentisering (OAuth2). SMTP-inloggning med användarnamn+lösenord kan blockeras med fel 5.7.139, och då kan verktyget inte skicka genom den personliga brevlådan." },
       { code: "Connection timeout", title: "Når inte servern", body: "Fel värd eller port, eller så matchar inte krypteringen porten: 465 måste använda SSL/TLS, 587 måste använda STARTTLS. Prova den alternativa porten som finns i leverantörskortet." },
       { code: "Login rejected", title: "Användarnamn måste vara hela e-postadressen", body: "Vissa leverantörer godkänner inte ett användarnamn som bara är delen före @. Ange hela adressen, t.ex. namn@dinadomen.se." },
       { code: "Mail lands in spam", title: "Leveranssäkerhet", body: "För din egen domän, se till att SPF- och DKIM-poster är publicerade hos din DNS-leverantör. Verktyget skickar bara genom din brevlåda; det kan inte konfigurera domänens DNS åt dig." },
@@ -529,7 +596,6 @@ function copyText(val, btn) {
 function renderProviders() {
   const list = document.getElementById("providerList");
   list.innerHTML = PROVIDERS.map(p => {
-    const meta = p[lang].name;
     const alt = p.altPort ? `<span class="chip gray">${t("altPort")}: ${p.altPort}</span>` : "";
     const rows = [
       [t("host"), p.host],
