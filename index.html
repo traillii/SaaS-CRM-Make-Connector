@@ -3,8 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nordic CRM | Free Early Access — Client Management & VAT Automation</title>
-    <meta name="description" content="Free during Early Access. A lightweight CRM and AI receipt VAT assistant for Nordic freelancers. Track clients, sync Stripe subscriptions, and view structured ledger records.">
+    <title>SveaLedger | Free Beta — Client Tracking, Invoicing & VAT Tools for Swedish Freelancers</title>
+    <meta name="description" content="Free during public beta for freelancers, consultants, Enskild firma, and small ABs in Sweden. Track clients and projects, manage SEK & EUR billing, scan VAT receipts with AI, and keep a structured ledger.">
+    <meta name="keywords" content="SveaLedger, Swedish freelancer invoicing, Enskild firma tools, small AB bookkeeping, SEK EUR billing, Swedish VAT MOMS, AI receipt OCR">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://saa-signup.pages.dev/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SveaLedger">
+    <meta property="og:title" content="SveaLedger | Free Beta — Client Tracking, Invoicing & VAT Tools for Swedish Freelancers">
+    <meta property="og:description" content="A lightweight workspace built for independent professionals in Sweden. Track clients, sync subscriptions, handle SEK & EUR workflows, and scan receipts with AI.">
+    <meta property="og:url" content="https://saa-signup.pages.dev/">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SveaLedger | Free Beta for Swedish Freelancers & Micro-Businesses">
+    <meta name="twitter:description" content="Track active clients, sync billing, and scan VAT receipts in SEK & EUR—free during public beta.">
+
+    <!-- Structured Data (SoftwareApplication + FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "SveaLedger",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": "https://saa-signup.pages.dev/",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Sweden"
+          },
+          "description": "A lightweight client, project, subscription, and AI receipt VAT assistant built for freelancers, Enskild firma owners, and small ABs in Sweden.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "SEK",
+            "description": "Free during public beta"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Who is SveaLedger built for?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SveaLedger is built for independent professionals, consultants, Enskild firma owners, and small ABs in Sweden working with SEK and EUR clients."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How are my records stored and viewed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Client records, subscription statuses, and expense receipts including compressed receipt proofs are stored in structured Notion databases and displayed through the SveaLedger web dashboard."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which VAT rates and currencies are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SveaLedger supports SEK and EUR workflows alongside 25%, 12%, 6%, and 0% VAT rates and currency conversion."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is SveaLedger free during public beta?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes—access is free during public beta with no credit card required, and existing users will be notified in advance before any future optional paid plans are introduced."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +137,7 @@
 </head>
 <body class="antialiased selection:bg-gBlueTint selection:text-gBlue">
 
-    <!-- Top Navigation Bar (Google Business Style) -->
+    <!-- Top Navigation Bar -->
     <header id="navbar" class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md border-b border-gBorder z-50 transition-shadow duration-200">
         <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
             <!-- Left: Brand + Nav Links -->
@@ -71,8 +151,8 @@
                         </svg>
                     </div>
                     <div class="flex items-baseline gap-1.5">
-                        <span class="font-display text-[20px] font-semibold text-gText tracking-tight">Nordic</span>
-                        <span class="font-display text-[20px] font-normal text-gSubtext tracking-tight">CRM</span>
+                        <span class="font-display text-[20px] font-semibold text-gText tracking-tight">Svea</span>
+                        <span class="font-display text-[20px] font-normal text-gSubtext tracking-tight">Ledger</span>
                     </div>
                     <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-gGreenTint text-gGreen">
                         Free Beta
@@ -126,15 +206,15 @@
             <div class="lg:col-span-6 max-w-2xl">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gGreenTint text-gGreen text-xs font-medium mb-6">
                     <span class="w-2 h-2 rounded-full bg-gGreen"></span>
-                    <span>100% Free during Early Access · Built for Nordic freelancers</span>
+                    <span>100% Free during Public Beta · Built for Swedish freelancers &amp; micro-businesses</span>
                 </div>
 
                 <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] font-semibold text-gText leading-[1.12] tracking-[-0.02em]">
-                    Client tracking &amp; <span class="text-gBlue">AI VAT receipts</span>—free in beta
+                    Client tracking &amp; <span class="text-gBlue">AI VAT receipts</span> for Sweden
                 </h1>
 
                 <p class="mt-6 text-gSubtext text-lg sm:text-[19px] leading-[1.6] font-normal">
-                    A lightweight workspace for independent professionals in Sweden, Norway, Finland &amp; Denmark. Track active clients, sync Stripe subscriptions, and scan receipts with AI—view your structured ledger anytime in your web dashboard.
+                    A lightweight workspace for independent professionals, Enskild firma owners, and small ABs in Sweden. Track active clients, sync Stripe subscriptions, handle SEK &amp; EUR workflows, and scan receipts with AI.
                 </p>
 
                 <!-- Pill CTA Group -->
@@ -148,529 +228,4 @@
                 </div>
 
                 <!-- Feature Checkmarks -->
-                <div class="mt-8 pt-6 border-t border-gBorder/70 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13px] text-gSubtext">
-                    <span class="flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-gGreen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                        Currently free for all users
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-gGreen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                        No credit card required
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-gGreen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                        25% / 12% / 6% Nordic VAT &amp; EUR conversion
-                    </span>
-                </div>
-            </div>
-
-            <!-- Right Column: Interactive Live Scenario Preview Card -->
-            <div class="lg:col-span-6 relative">
-                <div class="relative rounded-[28px] bg-gSurface border border-gBorder/80 p-5 sm:p-8">
-
-                    <div class="bg-white rounded-2xl border border-gBorder shadow-g-elevated p-5 sm:p-6">
-                        <!-- Top App Header -->
-                        <div class="flex items-center justify-between pb-4 border-b border-gBorder/70">
-                            <div class="flex items-center gap-2">
-                                <div class="w-2.5 h-2.5 rounded-full bg-gBlue"></div>
-                                <span class="text-xs font-medium text-gSubtext">saa-signup.pages.dev / dashboard</span>
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-gGreenTint text-gGreen">
-                                <span class="w-1.5 h-1.5 rounded-full bg-gGreen"></span>
-                                Early Access · €0
-                            </span>
-                        </div>
-
-                        <!-- 3 Metric Cards -->
-                        <div class="grid grid-cols-3 gap-3 my-5">
-                            <div class="p-3.5 rounded-xl bg-gSurface border border-gBorder/60">
-                                <div class="text-xs text-gSubtext">Active clients</div>
-                                <div class="font-display text-xl font-semibold text-gText mt-1">8</div>
-                                <div class="text-xs text-gSubtext mt-1.5">Beta quota active</div>
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-gSurface border border-gBorder/60">
-                                <div class="text-xs text-gSubtext">Monthly MRR</div>
-                                <div class="font-display text-xl font-semibold text-gText mt-1">€4,850</div>
-                                <div class="text-xs text-gGreen font-medium mt-1.5">Stripe synced</div>
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-gBlueTint/60 border border-gBlue/20">
-                                <div class="text-xs text-gBlue font-medium">Reclaimable VAT</div>
-                                <div class="font-display text-xl font-semibold text-gBlue mt-1">€312.40</div>
-                                <div class="text-xs text-gSubtext mt-1.5">Q4 Ledger</div>
-                            </div>
-                        </div>
-
-                        <!-- Client List Preview -->
-                        <div class="space-y-2.5">
-                            <div class="flex items-center justify-between p-3.5 rounded-xl border border-gBorder/80 bg-white hover:bg-gSurface transition-colors">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-9 h-9 rounded-full bg-gBlueTint text-gBlue font-display font-semibold text-xs flex items-center justify-center">SD</div>
-                                    <div>
-                                        <div class="text-sm font-medium text-gText">Scandi Design Studio AB</div>
-                                        <div class="text-xs text-gSubtext">Stockholm, SE · Monthly Retainer</div>
-                                    </div>
-                                </div>
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-gGreenTint text-gGreen">Active</span>
-                            </div>
-
-                            <div class="flex items-center justify-between p-3.5 rounded-xl border border-gBorder/80 bg-white hover:bg-gSurface transition-colors">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-9 h-9 rounded-full bg-gYellowTint text-amber-800 font-display font-semibold text-xs flex items-center justify-center">FT</div>
-                                    <div>
-                                        <div class="text-sm font-medium text-gText">Fjord Tech Consulting AS</div>
-                                        <div class="text-xs text-gSubtext">Oslo, NO · Subscription Synced</div>
-                                    </div>
-                                </div>
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-gGreenTint text-gGreen">Active</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Floating AI OCR Pill Card -->
-                    <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 bg-white rounded-2xl border border-gBorder shadow-g-elevated px-4 py-3.5 flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-full bg-gBlueTint text-gBlue flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-semibold text-gText">AI Receipt OCR Extracted</span>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-gBlueTint text-gBlue">Auto</span>
-                            </div>
-                            <div class="text-xs text-gSubtext mt-0.5">AWS Europe · €149.50 (25% VAT) · Saved to ledger</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive Value Proposition Tabs -->
-    <section class="py-20 md:py-28 bg-gSurface border-y border-gBorder/70">
-        <div class="max-w-[1140px] mx-auto px-4 sm:px-8">
-            <div class="text-center max-w-2xl mx-auto">
-                <h2 class="font-display text-3xl sm:text-[40px] font-semibold text-gText leading-[1.2] tracking-[-0.015em]">
-                    Everything you need for independent client work
-                </h2>
-                <p class="mt-4 text-gSubtext text-base sm:text-lg">
-                    No bloated accounting suites. Just the essential tools to track clients, subscriptions, and deductible business receipts in one clean web console.
-                </p>
-            </div>
-
-            <!-- Interactive Pill Selector Bar -->
-            <div class="mt-10 flex flex-wrap justify-center gap-2 sm:gap-3" role="tablist">
-                <button onclick="switchTab(0)" id="tab-btn-0" class="tab-btn px-5 py-2.5 rounded-full text-sm font-medium bg-gBlue text-white shadow-xs transition-all">
-                    Client Quota CRM
-                </button>
-                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-gSubtext border border-gBorder hover:bg-gBlueTint/50 hover:text-gText transition-all">
-                    AI Receipt &amp; VAT
-                </button>
-                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-gSubtext border border-gBorder hover:bg-gBlueTint/50 hover:text-gText transition-all">
-                    Stripe Sync
-                </button>
-                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-gSubtext border border-gBorder hover:bg-gBlueTint/50 hover:text-gText transition-all">
-                    Structured Cloud Ledger
-                </button>
-            </div>
-
-            <!-- Tab Content Showcase Panel -->
-            <div class="mt-10 bg-white rounded-[28px] border border-gBorder p-6 sm:p-12 shadow-xs">
-                <!-- Panel 0 -->
-                <div id="tab-panel-0" class="tab-panel grid md:grid-cols-12 gap-8 items-center">
-                    <div class="md:col-span-6 space-y-4">
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gBlueTint text-gBlue">Client Management</span>
-                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-gText leading-snug">
-                            Track active clients and workload quotas clearly
-                        </h3>
-                        <p class="text-gSubtext text-base leading-relaxed">
-                            Keep all active clients organized in one clean dashboard with real-time quota tracking so your consulting workload stays healthy and predictable.
-                        </p>
-                        <div class="pt-2">
-                            <a href="/register.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-gBlue hover:underline">
-                                <span>Start tracking clients free</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="md:col-span-6 bg-gSurface rounded-2xl p-6 border border-gBorder/70">
-                        <div class="bg-white rounded-xl p-5 border border-gBorder space-y-4">
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm font-semibold text-gText">Client Roster Overview</span>
-                                <span class="text-xs font-medium text-gGreen bg-gGreenTint px-2.5 py-1 rounded-full">Free Beta Active</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-3 text-xs">
-                                <div class="p-3 rounded-lg bg-gSurface">
-                                    <div class="text-gSubtext">Retainer Clients</div>
-                                    <div class="text-base font-semibold text-gText mt-0.5">5 Active</div>
-                                </div>
-                                <div class="p-3 rounded-lg bg-gSurface">
-                                    <div class="text-gSubtext">Project Clients</div>
-                                    <div class="text-base font-semibold text-gText mt-0.5">3 Active</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Panel 1 -->
-                <div id="tab-panel-1" class="tab-panel hidden grid md:grid-cols-12 gap-8 items-center">
-                    <div class="md:col-span-6 space-y-4">
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gGreenTint text-gGreen">AI Receipt OCR</span>
-                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-gText leading-snug">
-                            Snap a receipt—extract VAT &amp; convert currencies to EUR
-                        </h3>
-                        <p class="text-gSubtext text-base leading-relaxed">
-                            AI extracts merchant details, detects Nordic VAT rates (25%, 12%, 6%, or 0%), and converts SEK, NOK, DKK, or USD receipts into EUR automatically.
-                        </p>
-                        <div class="pt-2">
-                            <a href="/register.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-gBlue hover:underline">
-                                <span>Try receipt scanning now</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="md:col-span-6 bg-gSurface rounded-2xl p-6 border border-gBorder/70">
-                        <div class="bg-white rounded-xl p-5 border border-gBorder space-y-3">
-                            <div class="flex items-center justify-between border-b border-gBorder/60 pb-3">
-                                <span class="text-xs font-medium text-gSubtext">Receipt OCR Output</span>
-                                <span class="text-xs font-medium text-gGreen bg-gGreenTint px-2.5 py-0.5 rounded-full">25% VAT</span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-gSubtext">Merchant</span>
-                                <span class="font-medium text-gText">SJ AB · Stockholm</span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-gSubtext">Original Total</span>
-                                <span class="font-medium text-gText">1,140.00 SEK</span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-gSubtext">Converted Amount</span>
-                                <span class="font-semibold text-gBlue">€101.45 (€20.29 VAT)</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Panel 2 -->
-                <div id="tab-panel-2" class="tab-panel hidden grid md:grid-cols-12 gap-8 items-center">
-                    <div class="md:col-span-6 space-y-4">
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gYellowTint text-amber-800">Subscription Sync</span>
-                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-gText leading-snug">
-                            Keep Stripe subscriptions &amp; billing status in sync
-                        </h3>
-                        <p class="text-gSubtext text-base leading-relaxed">
-                            Synchronize Stripe subscriptions, trials, and billing cycles seamlessly so you always know which clients are active and up to date in your dashboard.
-                        </p>
-                        <div class="pt-2">
-                            <a href="/register.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-gBlue hover:underline">
-                                <span>Connect your account free</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="md:col-span-6 bg-gSurface rounded-2xl p-6 border border-gBorder/70">
-                        <div class="bg-white rounded-xl p-5 border border-gBorder space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm font-semibold text-gText">Stripe Billing Feed</span>
-                                <span class="text-xs text-gGreen font-medium">● Synced</span>
-                            </div>
-                            <div class="p-3 rounded-lg bg-gSurface text-xs flex items-center justify-between">
-                                <span class="font-mono text-gText">subscription.active · Nordisk Media</span>
-                                <span class="font-semibold text-gGreen">€1,200/mo</span>
-                            </div>
-                            <div class="p-3 rounded-lg bg-gSurface text-xs flex items-center justify-between">
-                                <span class="font-mono text-gText">ledger.updated</span>
-                                <span class="text-gBlue font-medium">Visible in dashboard</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Panel 3 -->
-                <div id="tab-panel-3" class="tab-panel hidden grid md:grid-cols-12 gap-8 items-center">
-                    <div class="md:col-span-6 space-y-4">
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gBlueTint text-gBlue">Web Dashboard + Notion Backend</span>
-                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-gText leading-snug">
-                            Structured records stored cleanly &amp; viewable in your dashboard
-                        </h3>
-                        <p class="text-gSubtext text-base leading-relaxed">
-                            Your clients, subscriptions, and compressed receipt records are stored in structured Notion tables and surfaced cleanly through your web dashboard—no local setup required.
-                        </p>
-                        <div class="pt-2">
-                            <a href="/login.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-gBlue hover:underline">
-                                <span>Open your dashboard</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="md:col-span-6 bg-gSurface rounded-2xl p-6 border border-gBorder/70">
-                        <div class="bg-white rounded-xl p-5 border border-gBorder space-y-3">
-                            <div class="text-sm font-semibold text-gText">Dashboard &amp; Record Views</div>
-                            <div class="space-y-2 text-xs">
-                                <div class="flex items-center justify-between p-2.5 rounded-lg border border-gBorder/60">
-                                    <span class="font-medium text-gText">Clients &amp; Subscriptions</span>
-                                    <span class="text-gSubtext">Web Dashboard</span>
-                                </div>
-                                <div class="flex items-center justify-between p-2.5 rounded-lg border border-gBorder/60">
-                                    <span class="font-medium text-gText">Receipts, VAT &amp; EUR Totals</span>
-                                    <span class="text-gSubtext">Archived + Searchable</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How it works -->
-    <section id="how-it-works" class="py-24 bg-white">
-        <div class="max-w-[1140px] mx-auto px-4 sm:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gBlue">Simple workflow</span>
-                <h2 class="mt-2 font-display text-3xl sm:text-[40px] font-semibold text-gText leading-[1.2] tracking-[-0.015em]">
-                    Up and running in 3 minutes
-                </h2>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="p-8 rounded-3xl bg-white border border-gBorder hover:shadow-g-elevated transition-shadow duration-300">
-                    <div class="w-11 h-11 rounded-full bg-gBlueTint text-gBlue font-display font-semibold text-lg flex items-center justify-center mb-6">
-                        1
-                    </div>
-                    <h3 class="font-display text-xl font-semibold text-gText">Create free account</h3>
-                    <p class="mt-3 text-gSubtext text-[15px] leading-relaxed">
-                        Register with your email in seconds and start using Nordic CRM right away with zero upfront cost during Early Access.
-                    </p>
-                </div>
-
-                <div class="p-8 rounded-3xl bg-white border border-gBorder hover:shadow-g-elevated transition-shadow duration-300">
-                    <div class="w-11 h-11 rounded-full bg-gBlueTint text-gBlue font-display font-semibold text-lg flex items-center justify-center mb-6">
-                        2
-                    </div>
-                    <h3 class="font-display text-xl font-semibold text-gText">Add clients &amp; scan receipts</h3>
-                    <p class="mt-3 text-gSubtext text-[15px] leading-relaxed">
-                        Log active clients and upload receipts—AI fills in amounts, VAT rates, and EUR conversions while archiving proofs cleanly.
-                    </p>
-                </div>
-
-                <div class="p-8 rounded-3xl bg-white border border-gBorder hover:shadow-g-elevated transition-shadow duration-300">
-                    <div class="w-11 h-11 rounded-full bg-gBlueTint text-gBlue font-display font-semibold text-lg flex items-center justify-center mb-6">
-                        3
-                    </div>
-                    <h3 class="font-display text-xl font-semibold text-gText">Review anytime in dashboard</h3>
-                    <p class="mt-3 text-gSubtext text-[15px] leading-relaxed">
-                        Check your client list, subscription status, and VAT totals directly inside your web dashboard whenever you need them.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Free Early Access Section -->
-    <section id="early-access" class="py-24 bg-gSurface border-t border-gBorder/70">
-        <div class="max-w-[920px] mx-auto px-4 sm:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gGreen">Early Access</span>
-                <h2 class="mt-2 font-display text-3xl sm:text-[40px] font-semibold text-gText leading-[1.2] tracking-[-0.015em]">
-                    Free for everyone during public beta
-                </h2>
-                <p class="mt-3 text-gSubtext text-base sm:text-lg">
-                    We're opening full core features for free while we refine workflows with early Nordic freelancers.
-                </p>
-            </div>
-
-            <div class="rounded-3xl bg-white border-2 border-gBlue shadow-g-elevated p-8 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
-                <div class="md:col-span-6 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gGreenTint text-gGreen text-xs font-medium">
-                        <span>● Limited-time Free Access</span>
-                    </div>
-                    <h3 class="font-display text-2xl font-semibold text-gText">Early Access Pass</h3>
-                    <div class="flex items-baseline gap-2">
-                        <span class="font-display text-5xl font-semibold text-gText">€0</span>
-                        <span class="text-sm text-gSubtext">/ currently free</span>
-                    </div>
-                    <p class="text-sm text-gSubtext leading-relaxed">
-                        No credit card required. Early beta accounts will receive advance notice and founding-member benefits before any future paid tiers are introduced.
-                    </p>
-                    <div class="pt-2">
-                        <a href="/register.html" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-medium bg-gBlue text-white hover:bg-gBlueHover transition-all shadow-xs">
-                            Start for free now
-                        </a>
-                    </div>
-                </div>
-
-                <div class="md:col-span-6 bg-gSurface rounded-2xl p-6 border border-gBorder/70">
-                    <div class="text-sm font-semibold text-gText mb-4">Included during Early Access:</div>
-                    <ul class="space-y-3.5 text-sm text-gText">
-                        <li class="flex items-center gap-3">
-                            <svg class="w-4 h-4 text-gGreen shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                            <span>Client quota tracking &amp; web dashboard view</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <svg class="w-4 h-4 text-gGreen shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                            <span>Stripe subscription status synchronization</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <svg class="w-4 h-4 text-gGreen shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                            <span>AI receipt OCR with 25% / 12% / 6% / 0% VAT</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <svg class="w-4 h-4 text-gGreen shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                            <span>SEK, NOK, DKK &amp; USD to EUR conversion</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <svg class="w-4 h-4 text-gGreen shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                            <span>Compressed receipt proof archival</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="py-24 bg-white border-t border-gBorder/70">
-        <div class="max-w-[820px] mx-auto px-4 sm:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gBlue">FAQ</span>
-                    <h2 class="mt-2 font-display text-3xl sm:text-[36px] font-semibold text-gText tracking-[-0.015em]">
-                        Frequently asked questions
-                    </h2>
-                </div>
-                <button onclick="toggleAllFaq()" id="faqToggleAllBtn" class="self-start sm:self-auto text-sm font-medium text-gBlue hover:bg-gBlueTint/60 px-4 py-2 rounded-full transition-colors">
-                    Expand all
-                </button>
-            </div>
-
-            <div class="divide-y divide-gBorder border-y border-gBorder">
-                <details class="group py-6 faq-item" open>
-                    <summary class="flex items-center justify-between cursor-pointer font-display text-lg font-medium text-gText hover:text-gBlue transition-colors">
-                        <span>How are my records stored and viewed?</span>
-                        <span class="ml-4 w-8 h-8 rounded-full flex items-center justify-center text-gSubtext group-hover:bg-gSurface group-open:rotate-180 transition-transform">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </span>
-                    </summary>
-                    <p class="mt-3 text-[15px] text-gSubtext leading-relaxed pr-8">
-                        Your client records, subscription statuses, and expense receipts (including compressed receipt proofs) are stored in structured Notion databases and displayed cleanly through your Nordic CRM web dashboard.
-                    </p>
-                </details>
-
-                <details class="group py-6 faq-item">
-                    <summary class="flex items-center justify-between cursor-pointer font-display text-lg font-medium text-gText hover:text-gBlue transition-colors">
-                        <span>Which Nordic VAT rates and currencies are supported?</span>
-                        <span class="ml-4 w-8 h-8 rounded-full flex items-center justify-center text-gSubtext group-hover:bg-gSurface group-open:rotate-180 transition-transform">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </span>
-                    </summary>
-                    <p class="mt-3 text-[15px] text-gSubtext leading-relaxed pr-8">
-                        Our AI receipt scanner detects 25% (standard), 12% (food/hospitality), 6% (transport/books), and 0% (exempt/reverse-charge) VAT rates, and converts SEK, NOK, DKK, or USD amounts into EUR.
-                    </p>
-                </details>
-
-                <details class="group py-6 faq-item">
-                    <summary class="flex items-center justify-between cursor-pointer font-display text-lg font-medium text-gText hover:text-gBlue transition-colors">
-                        <span>Is Nordic CRM really free right now, and what happens later?</span>
-                        <span class="ml-4 w-8 h-8 rounded-full flex items-center justify-center text-gSubtext group-hover:bg-gSurface group-open:rotate-180 transition-transform">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </span>
-                    </summary>
-                    <p class="mt-3 text-[15px] text-gSubtext leading-relaxed pr-8">
-                        Yes—access is temporarily free during Early Access with no credit card required. If we introduce optional paid plans in the future, existing users will be notified in advance and your records remain intact.
-                    </p>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pre-Footer CTA Banner -->
-    <section class="py-20 bg-gBlueTint/50 border-t border-gBorder/70">
-        <div class="max-w-[820px] mx-auto px-4 sm:px-8 text-center">
-            <h2 class="font-display text-3xl sm:text-[40px] font-semibold text-gText leading-tight tracking-[-0.015em]">
-                Start organizing clients &amp; VAT receipts for free
-            </h2>
-            <p class="mt-4 text-gSubtext text-base sm:text-lg max-w-xl mx-auto">
-                Sign in or create your free Early Access account to manage clients, sync subscriptions, and scan receipts.
-            </p>
-            <div class="mt-8 flex flex-wrap justify-center gap-3.5">
-                <a href="/register.html" class="px-8 py-3.5 rounded-full text-[15px] font-medium bg-gBlue text-white hover:bg-gBlueHover transition-all shadow-xs">
-                    Get started free
-                </a>
-                <a href="/login.html" class="px-8 py-3.5 rounded-full text-[15px] font-medium text-gBlue bg-white border border-gBorder hover:bg-gBlueTint/40 transition-all">
-                    Sign in
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Minimal Light Footer -->
-    <footer class="bg-gSurface border-t border-gBorder py-12">
-        <div class="max-w-[1280px] mx-auto px-4 sm:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-gBorder">
-                <div class="flex items-center gap-2.5">
-                    <span class="font-display text-lg font-semibold text-gSubtext">Nordic CRM</span>
-                    <span class="text-gBorder">|</span>
-                    <span class="text-xs text-gSubtext">Client management, Stripe subscription tracking &amp; AI VAT automation</span>
-                </div>
-                <div class="flex flex-wrap items-center gap-6 text-sm text-gSubtext">
-                    <a href="/login.html" class="hover:text-gText transition-colors">Sign in</a>
-                    <a href="/register.html" class="hover:text-gText transition-colors">Create Free Account</a>
-                    <a href="/privacy.html" class="hover:text-gText transition-colors">Privacy Policy</a>
-                    <a href="#faq" class="hover:text-gText transition-colors">FAQ</a>
-                </div>
-            </div>
-            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gSubtext">
-                <div>© 2026 Nordic CRM. All rights reserved.</div>
-                <div>Designed for independent professionals in Sweden, Norway, Finland &amp; Denmark.</div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 12) {
-                navbar.classList.add('shadow-g-nav');
-            } else {
-                navbar.classList.remove('shadow-g-nav');
-            }
-        });
-
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        function closeMobileMenu() {
-            mobileMenu.classList.add('hidden');
-        }
-
-        function switchTab(index) {
-            const buttons = document.querySelectorAll('.tab-btn');
-            const panels = document.querySelectorAll('.tab-panel');
-            buttons.forEach((btn, i) => {
-                btn.className = i === index
-                    ? 'tab-btn px-5 py-2.5 rounded-full text-sm font-medium bg-gBlue text-white shadow-xs transition-all'
-                    : 'tab-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-gSubtext border border-gBorder hover:bg-gBlueTint/50 hover:text-gText transition-all';
-            });
-            panels.forEach((panel, i) => {
-                panel.classList.toggle('hidden', i !== index);
-            });
-        }
-
-        let allExpanded = false;
-        function toggleAllFaq() {
-            const items = document.querySelectorAll('.faq-item');
-            const btn = document.getElementById('faqToggleAllBtn');
-            allExpanded = !allExpanded;
-            items.forEach(item => {
-                if (allExpanded) item.setAttribute('open', '');
-                else item.removeAttribute('open');
-            });
-            btn.innerText = allExpanded ? 'Collapse all' : 'Expand all';
-        }
-    </script>
-</body>
-</html>
+                <div class="mt-8 pt-6 border-t border-gBorder/70 flex flex-wrap items-center gap-x-6 gap-y-2.5 text
