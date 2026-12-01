@@ -58,7 +58,7 @@
             <button type="button" onclick="toggleFxDrawer()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-700">
                 <span id="mFxLabel">SEK · 11.35</span>
             </button>
-            <a id="mAccountLink" href="account.html" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-semibold">
+            <a id="mAccountLink" href="/account.html" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-semibold">
                 Account
             </a>
         </div>
@@ -85,7 +85,7 @@
             <span id="mPlanBadge" class="text-[11px] text-slate-500 truncate">Standard Plan</span>
             <div class="flex items-center gap-3 shrink-0">
                 <button type="button" onclick="switchToDesktopDashboard()" class="text-[11px] font-semibold text-blue-600">Desktop</button>
-                <a href="login.html" onclick="localStorage.removeItem('nordic_uid')" class="text-[11px] font-semibold text-rose-600">Sign Out</a>
+                <a href="/login.html" onclick="localStorage.removeItem('nordic_uid')" class="text-[11px] font-semibold text-rose-600">Sign Out</a>
             </div>
         </div>
     </div>
@@ -113,7 +113,7 @@
                     <span class="text-blue-100">Payout:</span>
                     <span id="mBillingSetupStatus" class="font-semibold ml-1">Checking...</span>
                 </div>
-                <a id="mBillingSetupEditLink" href="account.html#billing" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-semibold">
+                <a id="mBillingSetupEditLink" href="/account.html#billing" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-semibold">
                     Edit →
                 </a>
             </div>
@@ -294,7 +294,7 @@
                 <button onclick="document.getElementById('billingWarningModal').classList.add('hidden')" class="px-3.5 py-2 text-xs font-medium text-slate-600 bg-slate-100 rounded-xl">
                     Later
                 </button>
-                <a id="mGoBillingSetupBtn" href="account.html#billing" class="px-3.5 py-2 text-xs font-semibold text-white bg-[#364B59] rounded-xl">
+                <a id="mGoBillingSetupBtn" href="/account.html#billing" class="px-3.5 py-2 text-xs font-semibold text-white bg-[#364B59] rounded-xl">
                     Configure Now →
                 </a>
             </div>
@@ -307,14 +307,14 @@
         const uid = urlParams.get("uid") || localStorage.getItem("nordic_uid") || "";
 
         if (!uid) {
-            window.location.href = "login.html";
+            window.location.href = "/login.html";
         } else {
             localStorage.setItem("nordic_uid", uid);
         }
 
-        document.getElementById("mAccountLink").href = `account.html?uid=${encodeURIComponent(uid)}`;
-        document.getElementById("mBillingSetupEditLink").href = `account.html?uid=${encodeURIComponent(uid)}#billing`;
-        document.getElementById("mGoBillingSetupBtn").href = `account.html?uid=${encodeURIComponent(uid)}#billing`;
+        document.getElementById("mAccountLink").href = `/account.html?uid=${encodeURIComponent(uid)}`;
+        document.getElementById("mBillingSetupEditLink").href = `/account.html?uid=${encodeURIComponent(uid)}#billing`;
+        document.getElementById("mGoBillingSetupBtn").href = `/account.html?uid=${encodeURIComponent(uid)}#billing`;
 
         let userProfile = null;
         let clientList = [];
@@ -452,7 +452,7 @@
             switchTab("invoice");
             const frame = document.getElementById("invoiceIframe");
             if (!invoiceIframeLoaded || prefillClientId) {
-                let src = `invoices.html?uid=${encodeURIComponent(uid)}&currency=${encodeURIComponent(currency)}&fx=${encodeURIComponent(rate)}`;
+                let src = `/invoices.html?uid=${encodeURIComponent(uid)}&currency=${encodeURIComponent(currency)}&fx=${encodeURIComponent(rate)}`;
                 if (prefillClientId) src += `&prefillClient=${encodeURIComponent(prefillClientId)}`;
                 if (prefillProjectId) src += `&prefillProject=${encodeURIComponent(prefillProjectId)}`;
                 frame.src = src;
@@ -466,7 +466,7 @@
             const { currency, rate } = getCurrencySettings();
             switchTab("expense");
             if (!expenseIframeLoaded) {
-                document.getElementById("expenseIframe").src = `expenses.html?uid=${encodeURIComponent(uid)}&currency=${encodeURIComponent(currency)}&fx=${encodeURIComponent(rate)}`;
+                document.getElementById("expenseIframe").src = `/expenses.html?uid=${encodeURIComponent(uid)}&currency=${encodeURIComponent(currency)}&fx=${encodeURIComponent(rate)}`;
                 expenseIframeLoaded = true;
             } else {
                 broadcastCurrencyToIframes(currency, rate);
@@ -477,7 +477,7 @@
             const { currency, rate } = getCurrencySettings();
             switchTab("taxLedger");
             if (!taxLedgerIframeLoaded) {
-                document.getElementById("taxLedgerIframe").src = `taxledger.html?uid=${encodeURIComponent(uid)}&currency=${encodeURIComponent(currency)}&fx=${encodeURIComponent(rate)}`;
+                document.getElementById("taxLedgerIframe").src = `/taxledger.html?uid=${encodeURIComponent(uid)}&currency=${encodeURIComponent(currency)}&fx=${encodeURIComponent(rate)}`;
                 taxLedgerIframeLoaded = true;
             } else {
                 broadcastCurrencyToIframes(currency, rate);
