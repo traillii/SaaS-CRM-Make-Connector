@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SveaLedger Mobile | Client Tracking & AI VAT for Sweden</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gBlue: '#1A73E8',
+                        gBlueHover: '#1557B0',
+                        gBlueTint: '#E8F0FE',
+                        gText: '#202124',
+                        gSubtext: '#5F6368',
+                        gBorder: '#DADCE0',
+                        gSurface: '#F8F9FA',
+                        gGreen: '#1E8E3E',
+                        gGreenTint: '#E6F4EA',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'sans-serif'],
+                        body: ['Inter', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: #202124;
+            background-color: #FFFFFF;
+            padding-bottom: calc(76px + env(safe-area-inset-bottom));
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Top Compact Mobile Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gBorder px-4 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="font-display text-lg font-semibold text-gText">Svea<span class="font-normal text-gSubtext">Ledger</span></span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-gGreenTint text-gGreen">Beta</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <a href="/login.html" class="px-3 py-1.5 text-xs font-medium text-gBlue rounded-full">Sign in</a>
+            <a href="/register.html" class="px-3.5 py-1.5 text-xs font-semibold bg-gBlue text-white rounded-full">Free Beta</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main class="px-4 pt-6 space-y-8">
+        <section class="space-y-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gGreenTint text-gGreen text-[11px] font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-gGreen"></span>
+                <span>Free in public beta · Sweden</span>
+            </div>
+            <h1 class="font-display text-3xl font-semibold text-gText leading-[1.16] tracking-tight">
+                Client tracking &amp; <span class="text-gBlue">AI VAT receipts</span> for Sweden
+            </h1>
+            <p class="text-sm text-gSubtext leading-relaxed">
+                Built for freelancers, Enskild firma owners &amp; small ABs in Sweden. Manage SEK &amp; EUR billing, scan VAT receipts with AI, and track clients.
+            </p>
+            <div class="flex flex-col gap-2.5 pt-1">
+                <a href="/register.html" class="w-full py-3.5 rounded-full bg-gBlue text-white text-center text-sm font-medium">
+                    Create free account
+                </a>
+                <a href="/login.html" class="w-full py-3 rounded-full bg-white text-gBlue border border-gBorder text-center text-sm font-medium">
+                    Sign in to workspace
+                </a>
+            </div>
+        </section>
+
+        <!-- Snapshot Card -->
+        <section class="rounded-2xl bg-gSurface border border-gBorder p-4 space-y-3">
+            <div class="flex items-center justify-between text-xs text-gSubtext">
+                <span>Workspace Preview</span>
+                <span class="text-gGreen font-medium">0 kr Beta</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-xl p-3 border border-gBorder/70">
+                    <div class="text-[11px] text-gSubtext">Monthly billing</div>
+                    <div class="font-display text-lg font-semibold text-gText mt-0.5">54,800 kr</div>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-gBorder/70">
+                    <div class="text-[11px] text-gSubtext">VAT tracked</div>
+                    <div class="font-display text-lg font-semibold text-gBlue mt-0.5">3,540 kr</div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-gBorder/70 text-xs">
+                <div class="font-semibold text-gText">AI Receipt OCR</div>
+                <div class="text-gSubtext mt-0.5">SJ AB · 1,140.00 SEK (25% VAT)</div>
+            </div>
+        </section>
+
+        <!-- Key Highlights -->
+        <section class="space-y-3">
+            <h2 class="font-display text-xl font-semibold text-gText">Core capabilities</h2>
+            <div class="p-4 rounded-2xl border border-gBorder bg-white space-y-1">
+                <div class="text-sm font-semibold text-gText">Client &amp; Project Quota</div>
+                <p class="text-xs text-gSubtext leading-relaxed">Track active Swedish and international clients alongside hourly or retainer projects.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-gBorder bg-white space-y-1">
+                <div class="text-sm font-semibold text-gText">AI Receipt &amp; VAT Extraction</div>
+                <p class="text-xs text-gSubtext leading-relaxed">Extract amounts, VAT rates (25%, 12%, 6%, 0%), and SEK/EUR figures cleanly.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-gBorder bg-white space-y-1">
+                <div class="text-sm font-semibold text-gText">Structured Ledger</div>
+                <p class="text-xs text-gSubtext leading-relaxed">Keep client records, subscriptions, and receipt proofs organized in one place.</p>
+            </div>
+        </section>
+
+        <!-- Footer + Switch to Desktop -->
+        <footer class="pt-4 pb-6 border-t border-gBorder text-xs text-gSubtext space-y-3">
+            <div class="flex items-center justify-between">
+                <span>© 2026 SveaLedger</span>
+                <button type="button" onclick="switchToDesktop()" class="text-gBlue font-semibold underline">
+                    Switch to Desktop View
+                </button>
+            </div>
+            <div class="flex gap-4">
+                <a href="/privacy.html" class="hover:text-gText">Privacy Policy</a>
+                <a href="/login.html" class="hover:text-gText">Sign in</a>
+                <a href="/register.html" class="hover:text-gText">Register</a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Fixed Mobile Bottom Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-gBorder px-4 py-2.5 flex items-center gap-3">
+        <a href="/login.html" class="flex-1 py-2.5 rounded-full border border-gBorder text-center text-xs font-semibold text-gText">
+            Sign in
+        </a>
+        <a href="/register.html" class="flex-1 py-2.5 rounded-full bg-gBlue text-white text-center text-xs font-semibold">
+            Get started free
+        </a>
+    </nav>
+
+    <script>
+        function switchToDesktop() {
+            localStorage.setItem("svealedger_ui_mode", "desktop");
+            window.location.replace("/index.html" + (window.location.search || "") + (window.location.hash || ""));
+        }
+    </script>
+</body>
+</html>
