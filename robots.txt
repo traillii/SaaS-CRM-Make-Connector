@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# 如有後端 API 路由可按實際路徑取消註解，但不要封鎖含 noindex 的頁面
+# Disallow: /api/
+
+Sitemap: https://saa-signup.pages.dev/sitemap.xml
+```[cite: 19, 21]
+
+### 使用說明
+* **公開頁面（`index.html`、`smtp-guide.html`、`privacy.html`）**：保持開放抓取，並透過 `/sitemap.xml` 引導搜尋引擎收錄[cite: 17, 19, 21]。
+* **登入／註冊／狀態頁與內嵌工作區（`login.html`、`register.html`、`error.html`、`success.html`、`taxledger.html`、`expenses.html`、`invoices.html`）**：建議直接在各頁 `<head>` 加入 `<meta name="robots" content="noindex, nofollow">`（或 `noindex, follow`），不要在 `robots.txt` 中用 `Disallow` 擋住，以免搜尋引擎無法讀取頁面內的 `noindex` 指令[cite: 12, 13, 14, 15, 16, 18, 20]。
