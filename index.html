@@ -13,7 +13,7 @@
         var isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
         var isSmallViewport = window.innerWidth < 768;
         if (pref === "mobile" || isMobileUA || isSmallViewport) {
-            var target = "/index-mobile.html" + (window.location.search || "") + (window.location.hash || "");
+            var target = "app/index-mobile.html" + (window.location.search || "") + (window.location.hash || "");
             window.location.replace(target);
         }
     })();
