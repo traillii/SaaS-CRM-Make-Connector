@@ -1,4 +1,5 @@
 svealedger-sweden-billing
+
 SveaLedger | Built for Swedish freelancers, consultants, Enskild firma, and small ABs. Manage clients and projects, handle SEK & EUR billing, 25% MOMS & EU reverse charge, automated EN/SV reminders, and AI receipt scanning.
 Privacy Policy
 Clear overview of how account information and workspace data are handled in SveaLedger.
@@ -17,4 +18,4 @@ We use Cloudflare to deliver our website services, and if you configure SMTP, yo
 
 5. Add clients & scan receipts
 Log active clients and upload receipts—AI fills in amounts, VAT rates, and currency details while archiving proofs cleanly.
-![Uploading image.png…]()
+
