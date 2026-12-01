@@ -1,40 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        nord: {
-                            100: '#ECEFF4',
-                            200: '#D8DEE9',
-                            300: '#4C566A',
-                            400: '#2E3440',
-                            500: '#3B4252',
-                        }
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | SveaLedger</title>
+  <meta name="description" content="Privacy Policy for SveaLedger: how your email address, account details, and D1 business records are handled." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://saa-signup.pages.dev/privacy.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SveaLedger" />
+  <meta property="og:title" content="Privacy Policy | SveaLedger" />
+  <meta property="og:description" content="How SveaLedger handles account email addresses, D1 records, Cloudflare delivery, and automation workflows." />
+  <meta property="og:url" content="https://saa-signup.pages.dev/privacy.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gBlue: '#1A73E8',
+            gBlueHover: '#1557B0',
+            gBlueTint: '#E8F0FE',
+            gText: '#202124',
+            gSubtext: '#5F6368',
+            gBorder: '#DADCE0',
+            gSurface: '#F8F9FA',
+            gGreen: '#1E8E3E',
+            gGreenTint: '#E6F4EA',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            'g-elevated': '0 4px 16px rgba(60,64,67,0.10), 0 1px 4px rgba(60,64,67,0.06)',
+          }
         }
-    </script>
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #202124;
+      background-color: #F8F9FA;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+  </style>
 </head>
-<body class="bg-nord-100 py-10 px-4">
-    <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8">
-        <h1 class="text-2xl font-semibold text-nord-400 mb-6">Privacy Policy</h1>
-        <div class="prose text-nord-300 space-y-4">
-            <p>We collect your email address only for account creation and service communication.</p>
-            <p>We will not sell, rent or share your personal information with third parties for marketing purposes.</p>
-            <p>Your data is stored in Notion and protected by access controls. You may request deletion of your account at any time.</p>
-            <p>We use Cloudflare for website delivery and Make for automation workflows.</p>
+<body class="antialiased min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="bg-white border-b border-gBorder sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gBlueTint flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <path d="M5 19V5L13 14.5V5" stroke="#1A73E8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 14.5L19 19V5" stroke="#1E8E3E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19" cy="5" r="2" fill="#F9AB00"/>
+          </svg>
         </div>
-        <div class="mt-8">
-            <a href="index.html" class="text-nord-400 underline">← Back to signup</a>
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-display text-[19px] font-semibold text-gText tracking-tight">Svea</span>
+          <span class="font-display text-[19px] font-normal text-gSubtext tracking-tight">Ledger</span>
         </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <a href="smtp-guide.html" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-gSubtext hover:text-gText rounded-full transition-colors">
+          SMTP Guide
+        </a>
+        <a href="login.html" class="px-4 py-2 text-xs sm:text-sm font-medium text-gBlue hover:bg-gBlueTint/60 rounded-full transition-colors">
+          Sign in
+        </a>
+        <a href="register.html" class="px-4 py-2 text-xs sm:text-sm font-medium bg-gBlue text-white hover:bg-gBlueHover rounded-full transition-colors">
+          Get started free
+        </a>
+      </div>
     </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 py-12 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-white rounded-3xl border border-gBorder shadow-g-elevated p-8 sm:p-12">
+        <div class="pb-7 border-b border-gBorder">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gBlueTint text-gBlue text-xs font-medium mb-4">
+            <span>Legal &amp; Data Handling</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl font-semibold text-gText tracking-tight">
+            Privacy Policy
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-gSubtext">
+            Clear overview of how account information and workspace data are handled in SveaLedger.
+          </p>
+        </div>
+
+        <div class="mt-8 space-y-5 text-[15px] leading-relaxed text-gSubtext">
+          <div class="p-5 rounded-2xl bg-gSurface border border-gBorder/80">
+            <h2 class="font-display text-base font-semibold text-gText mb-1.5">1. Email &amp; Account Purpose</h2>
+            <p>We collect your email address only for account creation and service communication.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gSurface border border-gBorder/80">
+            <h2 class="font-display text-base font-semibold text-gText mb-1.5">2. No Marketing Sharing</h2>
+            <p>We will not sell, rent or share your personal information with third parties for marketing purposes.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gSurface border border-gBorder/80">
+            <h2 class="font-display text-base font-semibold text-gText mb-1.5">3. Data Storage &amp; Deletion</h2>
+            <p>Your data is stored in Notion and protected by access controls. You may request deletion of your account at any time.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gSurface border border-gBorder/80">
+            <h2 class="font-display text-base font-semibold text-gText mb-1.5">4. Infrastructure &amp; Automation</h2>
+            <p>We use Cloudflare for website delivery and Make for automation workflows.</p>
+          </div>
+        </div>
+
+        <div class="mt-9 pt-6 border-t border-gBorder flex flex-wrap items-center justify-between gap-4 text-sm">
+          <a href="index.html" class="inline-flex items-center gap-1.5 font-medium text-gBlue hover:underline">
+            <span>← Back to signup &amp; home</span>
+          </a>
+          <span class="text-xs text-gSubtext">Last updated: December 2026</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gBorder py-6 px-6 text-xs text-gSubtext">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div>© 2026 SveaLedger. All rights reserved.</div>
+      <div class="flex items-center gap-5">
+        <a href="index.html" class="hover:text-gText">Home</a>
+        <a href="smtp-guide.html" class="hover:text-gText">SMTP Guide</a>
+        <a href="register.html" class="hover:text-gText">Register</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
